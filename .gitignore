@@ -1,0 +1,30 @@
+# Folder buatan Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+
+# Hasil build
+/[Bb]uild/
+/[Bb]uilds/
+*.apk
+*.aab
+
+# Unity Version Control (tidak dipakai)
+/.plastic/
+
+# IDE
+.vs/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+.vscode/
+
+# Lain-lain
+.DS_Store
+*.pidb.meta
+sysinfo.txt
