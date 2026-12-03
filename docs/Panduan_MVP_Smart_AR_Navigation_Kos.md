@@ -1,4 +1,4 @@
-# Panduan Step by Step: MVP Smart AR Navigation (Demo Kos)
+# Panduan Step by Step: MVP Smart AR Navigation (Demo Kos).
 
 Panduan ini membawa proyek Unity yang sudah kamu siapkan (template AR Mobile, Android + ARCore aktif, repo GitHub terhubung) sampai menjadi **MVP yang bisa didemokan**:
 
