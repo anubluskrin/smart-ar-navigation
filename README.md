@@ -56,7 +56,7 @@ Pengerjaan dibagi dua tahap:
 - Navigasi outdoor (Geospatial) dan indoor (marker checkpoint), serta transisi di antaranya
 - Multi-lantai, kategori, favorit, mode offline, aksesibilitas
 
-Daftar lengkap beserta ID dan kriteria selesai ada di [dokumentasi utama](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#2-fitur).
+Daftar lengkap beserta ID dan kriteria selesai ada di [dokumentasi utama](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#2-fitur).
 
 ---
 
@@ -74,7 +74,7 @@ Daftar lengkap beserta ID dan kriteria selesai ada di [dokumentasi utama](Docs/D
 | Data | JSON (`JsonUtility`) |
 | Platform | Android (perangkat yang mendukung **ARCore**) |
 
-Rincian teknologi dan langkah instalasinya ada di [dokumentasi utama, bagian 4](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#4-teknologi-dan-instalasi).
+Rincian teknologi dan langkah instalasinya ada di [dokumentasi utama, bagian 4](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#4-teknologi-dan-instalasi).
 
 ---
 
@@ -84,19 +84,19 @@ Seluruh dokumen berada di folder [`Docs/`](Docs/).
 
 | Dokumen | Isi |
 |---|---|
-| [Dokumentasi Proyek (Unity)](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md) | Dokumen acuan utama: fitur, teknologi dan instalasi, arsitektur, struktur proyek, model data, algoritma, UI dan objek AR, alur pengerjaan, pengujian, risiko, timeline, referensi |
+| [Dokumentasi Proyek (Unity)](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md) | Dokumen acuan utama: fitur, teknologi dan instalasi, arsitektur, struktur proyek, model data, algoritma, UI dan objek AR, alur pengerjaan, pengujian, risiko, timeline, referensi |
 | [Panduan MVP Demo Kos](Docs/Panduan_MVP_Smart_AR_Navigation_Kos.md) | Panduan step by step membangun MVP: scene, material, skrip C#, build APK, skenario uji, pemecahan masalah |
 
 **Pintasan ke bagian penting dokumentasi utama**
 
-- [Ringkasan proyek dan perubahan dari versi Kotlin](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#1-ringkasan-proyek)
-- [Arsitektur sistem](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#5-arsitektur-sistem)
-- [Struktur proyek](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#6-struktur-proyek)
-- [Model data](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#7-model-data)
-- [Algoritma inti](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#8-algoritma-inti)
-- [Step by step pengerjaan](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#10-step-by-step-pengerjaan)
-- [Rencana pengujian](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#11-rencana-pengujian)
-- [Risiko dan mitigasi](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#12-risiko-dan-mitigasi)
+- [Ringkasan proyek dan perubahan dari versi Kotlin](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#1-ringkasan-proyek)
+- [Arsitektur sistem](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#5-arsitektur-sistem)
+- [Struktur proyek](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#6-struktur-proyek)
+- [Model data](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#7-model-data)
+- [Algoritma inti](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#8-algoritma-inti)
+- [Step by step pengerjaan](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#10-step-by-step-pengerjaan)
+- [Rencana pengujian](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#11-rencana-pengujian)
+- [Risiko dan mitigasi](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#12-risiko-dan-mitigasi)
 
 ---
 
@@ -164,7 +164,7 @@ smart-ar-navigation/
  └─ README.md
 ```
 
-Struktur folder skrip yang direncanakan dijelaskan di [dokumentasi utama, bagian 6](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#6-struktur-proyek). Folder `Library`, `Temp`, `Logs`, `UserSettings`, dan `Builds` tidak ikut Git.
+Struktur folder skrip yang direncanakan dijelaskan di [dokumentasi utama, bagian 6](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#6-struktur-proyek). Folder `Library`, `Temp`, `Logs`, `UserSettings`, dan `Builds` tidak ikut Git.
 
 ---
 
@@ -183,13 +183,13 @@ Struktur folder skrip yang direncanakan dijelaskan di [dokumentasi utama, bagian
 - [ ] Pengujian menyeluruh dan uji kegunaan (SUS)
 - [ ] Dokumentasi akhir, video demo, dan APK rilis
 
-Fase, tujuan, dan kriteria selesai tiap tahap ada di [Step by step pengerjaan](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#10-step-by-step-pengerjaan).
+Fase, tujuan, dan kriteria selesai tiap tahap ada di [Step by step pengerjaan](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#10-step-by-step-pengerjaan).
 
 ---
 
 ## Pengujian
 
-Pengujian mencakup fungsional, akurasi rute dan kedatangan, kondisi lingkungan, transisi, performa, kompatibilitas perangkat, dan kegunaan (System Usability Scale). Skenario dan kriteria keberhasilan lengkap ada di [Rencana pengujian](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#11-rencana-pengujian); skenario cepat untuk MVP kos ada di [Panduan MVP, bagian 8](Docs/Panduan_MVP_Smart_AR_Navigation_Kos.md#8-uji-dan-skenario-demo).
+Pengujian mencakup fungsional, akurasi rute dan kedatangan, kondisi lingkungan, transisi, performa, kompatibilitas perangkat, dan kegunaan (System Usability Scale). Skenario dan kriteria keberhasilan lengkap ada di [Rencana pengujian](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#11-rencana-pengujian); skenario cepat untuk MVP kos ada di [Panduan MVP, bagian 8](Docs/Panduan_MVP_Smart_AR_Navigation_Kos.md#8-uji-dan-skenario-demo).
 
 ---
 
@@ -211,7 +211,7 @@ Pengujian mencakup fungsional, akurasi rute dan kedatangan, kondisi lingkungan, 
 - APK memakai debug keystore, jadi hanya untuk uji internal, bukan distribusi Play Store.
 - Aplikasi bukan pengganti kewaspadaan: perhatikan lingkungan sekitar saat berjalan.
 
-Daftar risiko dan mitigasi lengkap ada di [dokumentasi utama](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity.md#12-risiko-dan-mitigasi).
+Daftar risiko dan mitigasi lengkap ada di [dokumentasi utama](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#12-risiko-dan-mitigasi).
 
 ---
 
