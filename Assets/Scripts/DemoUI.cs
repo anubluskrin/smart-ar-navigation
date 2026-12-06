@@ -11,9 +11,21 @@ public class DemoUI : MonoBehaviour
 
     static readonly List<RectTransform> blockers = new List<RectTransform>();
 
+    static readonly Color BgDark = new Color(0.06f, 0.09f, 0.13f, 0.86f);
+    static readonly Color BgCard = new Color(0.08f, 0.12f, 0.17f, 0.94f);
+    static readonly Color BorderSoft = new Color(0.22f, 0.82f, 0.90f, 0.35f);
+    static readonly Color AccentCyan = new Color(0.05f, 0.62f, 0.78f, 1f);
+    static readonly Color AccentGreen = new Color(0.08f, 0.68f, 0.42f, 1f);
+    static readonly Color AccentRed = new Color(0.78f, 0.24f, 0.26f, 1f);
+    static readonly Color AccentGold = new Color(0.98f, 0.82f, 0.22f, 1f);
+    static readonly Color TextMuted = new Color(0.72f, 0.80f, 0.86f, 1f);
+
     Font font;
-    Text statusText, distanceText;
+    Sprite roundedSprite;
+    Text statusText, roomCountText, distanceText, targetTitleText;
     GameObject bottomBar, namePanel, listPanel, hudPanel;
+    Image addBtnImg, navBtnImg;
+    Text addBtnText, navBtnText;
     InputField nameInput;
     Transform listContent;
     ARPlaneManager planeManager;
@@ -22,7 +34,6 @@ public class DemoUI : MonoBehaviour
     bool guiding;
     Vector3 pendingPoint;
 
-    // Dipakai PlacementController agar ketukan di tombol tidak dianggap ketukan lantai.
     public static bool IsPointerOverUI(Vector2 screenPos)
     {
         foreach (var rt in blockers)
@@ -38,6 +49,7 @@ public class DemoUI : MonoBehaviour
     {
         font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         if (font == null) font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        roundedSprite = CreateRoundedSprite(64, 18);
         planeManager = FindAnyObjectByType<ARPlaneManager>();
         EnsureEventSystem();
         BuildUI();
@@ -52,7 +64,8 @@ public class DemoUI : MonoBehaviour
             return;
         }
         PlacementController.Instance.OnFloorPointPicked += OnFloorPicked;
-        RoomManager.Instance.OnRoomsChanged += RebuildList;
+        RoomManager.Instance.OnRoomsChanged += OnRoomsUpdated;
+        OnRoomsUpdated();
         SetMode(Mode.None);
     }
 
@@ -62,10 +75,8 @@ public class DemoUI : MonoBehaviour
         if (PlacementController.Instance != null)
             PlacementController.Instance.OnFloorPointPicked -= OnFloorPicked;
         if (RoomManager.Instance != null)
-            RoomManager.Instance.OnRoomsChanged -= RebuildList;
+            RoomManager.Instance.OnRoomsChanged -= OnRoomsUpdated;
     }
-
-    // ------------------------------------------------------------ logika
 
     void Update()
     {
@@ -73,10 +84,13 @@ public class DemoUI : MonoBehaviour
         {
             var g = GuidanceController.Instance;
             if (g == null) return;
-            distanceText.text = g.Arrived
-                ? "TIBA di " + g.TargetName + "!"
-                : g.TargetName + "  -  " + g.Distance.ToString("0.0") + " m";
-            statusText.text = g.Arrived ? "Anda sudah sampai di tujuan" : "Ikuti garis di lantai";
+            if (targetTitleText != null)
+                targetTitleText.text = g.Arrived ? "TUJUAN TERCAPAI" : "MENUJU: " + g.TargetName.ToUpperInvariant();
+            distanceText.text = g.Arrived ? "TIBA!" : g.Distance.ToString("0.0") + " m";
+            distanceText.color = g.Arrived ? AccentGreen : AccentGold;
+            statusText.text = g.Arrived
+                ? "Anda sudah sampai di " + g.TargetName
+                : "Ikuti garis cyan di lantai menuju " + g.TargetName;
             return;
         }
 
@@ -92,16 +106,23 @@ public class DemoUI : MonoBehaviour
         {
             case Mode.Add:
                 statusText.text = namePanel.activeSelf
-                    ? "Beri nama ruangan"
-                    : "Ketuk lantai di depan pintu ruangan";
+                    ? "Masukkan nama ruangan lalu tekan Simpan"
+                    : "Ketuk area lantai di depan pintu ruangan";
                 break;
             case Mode.Navigate:
-                statusText.text = "Pilih ruangan tujuan";
+                statusText.text = "Pilih ruangan tujuan dari daftar di bawah";
                 break;
             default:
-                statusText.text = "Pilih mode di bawah";
+                statusText.text = "Pilih Tambah Ruangan atau Navigasi";
                 break;
         }
+    }
+
+    void OnRoomsUpdated()
+    {
+        if (roomCountText != null && RoomManager.Instance != null)
+            roomCountText.text = RoomManager.Instance.Rooms.Count + " Ruangan";
+        RebuildList();
     }
 
     void SetMode(Mode m)
@@ -112,6 +133,15 @@ public class DemoUI : MonoBehaviour
         namePanel.SetActive(false);
         listPanel.SetActive(m == Mode.Navigate);
         if (m == Mode.Navigate) RebuildList();
+
+        if (addBtnImg != null)
+            addBtnImg.color = (m == Mode.Add) ? new Color(0.12f, 0.82f, 0.50f, 1f) : AccentGreen;
+        if (navBtnImg != null)
+            navBtnImg.color = (m == Mode.Navigate) ? new Color(0.12f, 0.76f, 0.94f, 1f) : AccentCyan;
+        if (addBtnText != null)
+            addBtnText.text = (m == Mode.Add) ? "Ketuk Lantai..." : "+ Tambah Ruangan";
+        if (navBtnText != null)
+            navBtnText.text = (m == Mode.Navigate) ? "Tutup Daftar" : "Navigasi";
     }
 
     void OnFloorPicked(Vector3 point)
@@ -128,7 +158,7 @@ public class DemoUI : MonoBehaviour
         if (string.IsNullOrEmpty(n)) n = "Ruangan " + (RoomManager.Instance.Rooms.Count + 1);
         if (RoomManager.Instance.Rooms.Exists(room => string.Equals(room.Name, n, System.StringComparison.OrdinalIgnoreCase)))
         {
-            statusText.text = "Nama ruangan sudah dipakai";
+            statusText.text = "Nama ruangan sudah dipakai, gunakan nama lain";
             return;
         }
         RoomManager.Instance.AddRoom(n, pendingPoint);
@@ -163,30 +193,25 @@ public class DemoUI : MonoBehaviour
 
     void RebuildList()
     {
-        if (listContent == null) return;
+        if (listContent == null || RoomManager.Instance == null) return;
         foreach (Transform child in listContent) Destroy(child.gameObject);
-
-        var title = MakeText(listContent, "Pilih tujuan", 46, TextAnchor.MiddleCenter, Color.white);
-        title.gameObject.AddComponent<LayoutElement>().preferredHeight = 90;
 
         var rooms = RoomManager.Instance.Rooms;
         if (rooms.Count == 0)
         {
-            var empty = MakeText(listContent, "Belum ada ruangan. Tambah dulu lewat mode Tambah.",
-                                 38, TextAnchor.MiddleCenter, Color.white);
-            empty.gameObject.AddComponent<LayoutElement>().preferredHeight = 120;
+            var empty = MakeText(listContent, "Belum ada ruangan.\nTekan \"+ Tambah Ruangan\" lalu ketuk lantai.",
+                                 34, TextAnchor.MiddleCenter, TextMuted);
+            empty.gameObject.AddComponent<LayoutElement>().preferredHeight = 160;
             return;
         }
 
         foreach (var room in rooms)
         {
-            var r = room; // salinan untuk closure
-            var btn = MakeButton(listContent, r.Name, new Color(0.1f, 0.5f, 0.8f, 1f), () => StartGuidance(r));
-            btn.gameObject.AddComponent<LayoutElement>().preferredHeight = 130;
+            var r = room;
+            var btn = MakeButton(listContent, "→  " + r.Name, new Color(0.11f, 0.36f, 0.52f, 1f), () => StartGuidance(r));
+            btn.gameObject.AddComponent<LayoutElement>().preferredHeight = 112;
         }
     }
-
-    // ------------------------------------------------------------ membangun UI
 
     void EnsureEventSystem()
     {
@@ -198,10 +223,7 @@ public class DemoUI : MonoBehaviour
                 return;
 
             var oldModule = existing.GetComponent<StandaloneInputModule>();
-            if (oldModule != null)
-            {
-                Destroy(oldModule);
-            }
+            if (oldModule != null) Destroy(oldModule);
             existing.gameObject.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
             return;
         }
@@ -220,76 +242,147 @@ public class DemoUI : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1080f, 1920f);
         scaler.matchWidthOrHeight = 0.5f;
-        Transform root = canvasGo.transform;
 
-        // Bar status (atas)
-        var top = MakePanel(root, "TopBar", new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1),
-                            Vector2.zero, new Vector2(0, 200), new Color(0, 0, 0, 0.55f));
-        statusText = MakeText(top, "", 42, TextAnchor.MiddleCenter, Color.white);
-        Stretch(statusText.rectTransform, 20, 10);
+        // SafeArea container agar tidak menabrak punch-hole kamera atau navigation bar
+        var safeGo = new GameObject("SafeArea", typeof(RectTransform));
+        safeGo.transform.SetParent(canvasGo.transform, false);
+        var safeRt = safeGo.GetComponent<RectTransform>();
+        Rect sa = Screen.safeArea;
+        float w = Mathf.Max(1f, Screen.width);
+        float h = Mathf.Max(1f, Screen.height);
+        safeRt.anchorMin = new Vector2(sa.x / w, sa.y / h);
+        safeRt.anchorMax = new Vector2((sa.x + sa.width) / w, (sa.y + sa.height) / h);
+        safeRt.offsetMin = Vector2.zero;
+        safeRt.offsetMax = Vector2.zero;
+        Transform root = safeGo.transform;
 
-        // Bar tombol mode (bawah)
-        var bottom = MakePanel(root, "BottomBar", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0),
-                               Vector2.zero, new Vector2(0, 240), new Color(0, 0, 0, 0.55f));
+        // Top floating status card
+        var top = MakeCard(root, "TopBar", new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1),
+                           new Vector2(0, -24), new Vector2(-56, 178), BgDark, BorderSoft);
+        var headerRow = new GameObject("HeaderRow", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+        headerRow.transform.SetParent(top, false);
+        var hrt = headerRow.GetComponent<RectTransform>();
+        hrt.anchorMin = new Vector2(0, 1); hrt.anchorMax = new Vector2(1, 1);
+        hrt.pivot = new Vector2(0.5f, 1);
+        hrt.anchoredPosition = new Vector2(0, -18);
+        hrt.sizeDelta = new Vector2(-48, 44);
+        var titleTxt = MakeText(headerRow.transform, "SMART AR NAVIGATION", 26, TextAnchor.MiddleLeft,
+                                new Color(0.30f, 0.88f, 0.96f, 1f), true);
+        titleTxt.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+        roomCountText = MakeText(headerRow.transform, "0 Ruangan", 26, TextAnchor.MiddleRight, TextMuted, true);
+        roomCountText.gameObject.AddComponent<LayoutElement>().preferredWidth = 220f;
+
+        statusText = MakeText(top, "", 35, TextAnchor.MiddleLeft, Color.white);
+        statusText.rectTransform.anchorMin = new Vector2(0, 0);
+        statusText.rectTransform.anchorMax = new Vector2(1, 1);
+        statusText.rectTransform.offsetMin = new Vector2(24, 14);
+        statusText.rectTransform.offsetMax = new Vector2(-24, -64);
+
+        // Bottom floating dock
+        var bottom = MakeCard(root, "BottomBar", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0),
+                              new Vector2(0, 28), new Vector2(-56, 172), BgDark, BorderSoft);
         bottomBar = bottom.gameObject;
         var row = bottom.gameObject.AddComponent<HorizontalLayoutGroup>();
-        SetupGroup(row, 30);
-        MakeButton(bottom, "Tambah Ruangan", new Color(0.0f, 0.6f, 0.3f, 1f),
-                   () => SetMode(mode == Mode.Add ? Mode.None : Mode.Add));
-        MakeButton(bottom, "Navigasi", new Color(0.1f, 0.5f, 0.8f, 1f),
-                   () => SetMode(mode == Mode.Navigate ? Mode.None : Mode.Navigate));
+        SetupGroup(row, 22);
+        var addBtn = MakeButton(bottom, "+ Tambah Ruangan", AccentGreen,
+                                () => SetMode(mode == Mode.Add ? Mode.None : Mode.Add), out addBtnText);
+        addBtnImg = addBtn.GetComponent<Image>();
+        var navBtn = MakeButton(bottom, "Navigasi", AccentCyan,
+                                () => SetMode(mode == Mode.Navigate ? Mode.None : Mode.Navigate), out navBtnText);
+        navBtnImg = navBtn.GetComponent<Image>();
 
-        // Panel daftar ruangan (di atas bar bawah)
-        var list = MakePanel(root, "ListPanel", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0),
-                             new Vector2(0, 260), new Vector2(-60, 760), new Color(0, 0, 0, 0.7f));
+        // Scrollable room list panel
+        var list = MakeCard(root, "ListPanel", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0),
+                            new Vector2(0, 220), new Vector2(-56, 620), BgCard, BorderSoft);
         listPanel = list.gameObject;
-        var listLayout = list.gameObject.AddComponent<VerticalLayoutGroup>();
-        SetupGroup(listLayout, 20, forceExpandHeight: false);
-        listContent = list;
+        var listHeader = MakeText(list, "PILIH RUANGAN TUJUAN", 30, TextAnchor.MiddleLeft,
+                                  new Color(0.30f, 0.88f, 0.96f, 1f), true);
+        listHeader.rectTransform.anchorMin = new Vector2(0, 1);
+        listHeader.rectTransform.anchorMax = new Vector2(1, 1);
+        listHeader.rectTransform.pivot = new Vector2(0.5f, 1);
+        listHeader.rectTransform.anchoredPosition = new Vector2(0, -18);
+        listHeader.rectTransform.sizeDelta = new Vector2(-48, 52);
 
-        // Panel nama ruangan (tengah)
-        var name = MakePanel(root, "NamePanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                             Vector2.zero, new Vector2(940, 520), new Color(0.1f, 0.1f, 0.1f, 0.92f));
+        var scrollGo = new GameObject("Scroll", typeof(RectTransform), typeof(ScrollRect), typeof(RectMask2D));
+        scrollGo.transform.SetParent(list, false);
+        var scrollRt = scrollGo.GetComponent<RectTransform>();
+        scrollRt.anchorMin = Vector2.zero; scrollRt.anchorMax = Vector2.one;
+        scrollRt.offsetMin = new Vector2(20, 20);
+        scrollRt.offsetMax = new Vector2(-20, -76);
+
+        var contentGo = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+        contentGo.transform.SetParent(scrollRt, false);
+        var contentRt = contentGo.GetComponent<RectTransform>();
+        contentRt.anchorMin = new Vector2(0, 1); contentRt.anchorMax = new Vector2(1, 1);
+        contentRt.pivot = new Vector2(0.5f, 1);
+        contentRt.sizeDelta = Vector2.zero;
+        var vlg = contentGo.GetComponent<VerticalLayoutGroup>();
+        vlg.spacing = 16;
+        vlg.childControlWidth = true;
+        vlg.childControlHeight = true;
+        vlg.childForceExpandWidth = true;
+        vlg.childForceExpandHeight = false;
+        contentGo.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        var sr = scrollGo.GetComponent<ScrollRect>();
+        sr.content = contentRt;
+        sr.horizontal = false;
+        sr.vertical = true;
+        sr.movementType = ScrollRect.MovementType.Clamped;
+        listContent = contentRt;
+
+        // Centered room naming modal
+        var name = MakeCard(root, "NamePanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                            Vector2.zero, new Vector2(920, 480), BgCard, BorderSoft);
         namePanel = name.gameObject;
         var nameLayout = name.gameObject.AddComponent<VerticalLayoutGroup>();
-        SetupGroup(nameLayout, 30, forceExpandHeight: false);
-        var nameTitle = MakeText(name, "Nama ruangan", 46, TextAnchor.MiddleCenter, Color.white);
-        nameTitle.gameObject.AddComponent<LayoutElement>().preferredHeight = 90;
-        nameInput = MakeInput(name, "mis. Kamar 3");
-        nameInput.gameObject.AddComponent<LayoutElement>().preferredHeight = 130;
+        SetupGroup(nameLayout, 28, forceExpandHeight: false);
+        var nameTitle = MakeText(name, "Beri Nama Ruangan", 40, TextAnchor.MiddleCenter, Color.white, true);
+        nameTitle.gameObject.AddComponent<LayoutElement>().preferredHeight = 72;
+        nameInput = MakeInput(name, "mis. Kamar 3 / Dapur");
+        nameInput.gameObject.AddComponent<LayoutElement>().preferredHeight = 120;
         var btnRow = new GameObject("Row", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
         btnRow.transform.SetParent(name, false);
-        btnRow.GetComponent<LayoutElement>().preferredHeight = 140;
-        SetupGroup(btnRow.GetComponent<HorizontalLayoutGroup>(), 20);
-        MakeButton(btnRow.transform, "Simpan", new Color(0.0f, 0.6f, 0.3f, 1f), SaveRoom);
-        MakeButton(btnRow.transform, "Batal", new Color(0.6f, 0.2f, 0.2f, 1f), CancelRoom);
+        btnRow.GetComponent<LayoutElement>().preferredHeight = 120;
+        SetupGroup(btnRow.GetComponent<HorizontalLayoutGroup>(), 16);
+        MakeButton(btnRow.transform, "Simpan", AccentGreen, SaveRoom);
+        MakeButton(btnRow.transform, "Batal", AccentRed, CancelRoom);
 
-        // HUD saat navigasi (bawah)
-        var hud = MakePanel(root, "HudPanel", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0),
-                            Vector2.zero, new Vector2(0, 300), new Color(0, 0, 0, 0.6f));
+        // Navigation HUD card
+        var hud = MakeCard(root, "HudPanel", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0),
+                           new Vector2(0, 28), new Vector2(-56, 260), BgCard, BorderSoft);
         hudPanel = hud.gameObject;
         var hudLayout = hud.gameObject.AddComponent<VerticalLayoutGroup>();
         SetupGroup(hudLayout, 20, forceExpandHeight: false);
-        distanceText = MakeText(hud, "", 52, TextAnchor.MiddleCenter, Color.white);
-        distanceText.gameObject.AddComponent<LayoutElement>().preferredHeight = 110;
-        var stop = MakeButton(hud, "Berhenti", new Color(0.7f, 0.2f, 0.2f, 1f), StopGuidance);
-        stop.gameObject.AddComponent<LayoutElement>().preferredHeight = 110;
+        targetTitleText = MakeText(hud, "MENUJU TUJUAN", 26, TextAnchor.MiddleCenter,
+                                   new Color(0.30f, 0.88f, 0.96f, 1f), true);
+        targetTitleText.gameObject.AddComponent<LayoutElement>().preferredHeight = 40;
+        distanceText = MakeText(hud, "0.0 m", 56, TextAnchor.MiddleCenter, AccentGold, true);
+        distanceText.gameObject.AddComponent<LayoutElement>().preferredHeight = 78;
+        var stop = MakeButton(hud, "Berhenti Navigasi", AccentRed, StopGuidance);
+        stop.gameObject.AddComponent<LayoutElement>().preferredHeight = 96;
     }
 
-    RectTransform MakePanel(Transform parent, string objName, Vector2 aMin, Vector2 aMax, Vector2 pivot,
-                            Vector2 pos, Vector2 size, Color color)
+    RectTransform MakeCard(Transform parent, string objName, Vector2 aMin, Vector2 aMax, Vector2 pivot,
+                           Vector2 pos, Vector2 size, Color color, Color borderColor)
     {
-        var go = new GameObject(objName, typeof(RectTransform), typeof(Image));
+        var go = new GameObject(objName, typeof(RectTransform), typeof(Image), typeof(Outline));
         go.transform.SetParent(parent, false);
         var rt = go.GetComponent<RectTransform>();
         rt.anchorMin = aMin; rt.anchorMax = aMax; rt.pivot = pivot;
         rt.anchoredPosition = pos; rt.sizeDelta = size;
-        go.GetComponent<Image>().color = color;
+        var img = go.GetComponent<Image>();
+        img.sprite = roundedSprite;
+        img.type = Image.Type.Sliced;
+        img.color = color;
+        var outline = go.GetComponent<Outline>();
+        outline.effectColor = borderColor;
+        outline.effectDistance = new Vector2(2f, -2f);
         blockers.Add(rt);
         return rt;
     }
 
-    Text MakeText(Transform parent, string content, int size, TextAnchor anchor, Color color)
+    Text MakeText(Transform parent, string content, int size, TextAnchor anchor, Color color, bool bold = false)
     {
         var go = new GameObject("Text", typeof(RectTransform), typeof(Text));
         go.transform.SetParent(parent, false);
@@ -297,6 +390,7 @@ public class DemoUI : MonoBehaviour
         t.font = font;
         t.text = content;
         t.fontSize = size;
+        t.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
         t.alignment = anchor;
         t.color = color;
         t.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -307,15 +401,22 @@ public class DemoUI : MonoBehaviour
 
     Button MakeButton(Transform parent, string label, Color color, UnityAction onClick)
     {
+        return MakeButton(parent, label, color, onClick, out _);
+    }
+
+    Button MakeButton(Transform parent, string label, Color color, UnityAction onClick, out Text labelText)
+    {
         var go = new GameObject("Btn_" + label, typeof(RectTransform), typeof(Image), typeof(Button));
         go.transform.SetParent(parent, false);
         var img = go.GetComponent<Image>();
+        img.sprite = roundedSprite;
+        img.type = Image.Type.Sliced;
         img.color = color;
         var btn = go.GetComponent<Button>();
         btn.targetGraphic = img;
         btn.onClick.AddListener(onClick);
-        var t = MakeText(go.transform, label, 44, TextAnchor.MiddleCenter, Color.white);
-        Stretch(t.rectTransform, 10, 10);
+        labelText = MakeText(go.transform, label, 36, TextAnchor.MiddleCenter, Color.white, true);
+        Stretch(labelText.rectTransform, 14, 10);
         return btn;
     }
 
@@ -323,20 +424,46 @@ public class DemoUI : MonoBehaviour
     {
         var go = new GameObject("NameInput", typeof(RectTransform), typeof(Image), typeof(InputField));
         go.transform.SetParent(parent, false);
-        go.GetComponent<Image>().color = Color.white;
+        var img = go.GetComponent<Image>();
+        img.sprite = roundedSprite;
+        img.type = Image.Type.Sliced;
+        img.color = new Color(0.95f, 0.97f, 0.99f, 1f);
 
-        var text = MakeText(go.transform, "", 46, TextAnchor.MiddleLeft, Color.black);
+        var text = MakeText(go.transform, "", 40, TextAnchor.MiddleLeft, new Color(0.08f, 0.10f, 0.14f, 1f));
         text.raycastTarget = false;
-        Stretch(text.rectTransform, 24, 10);
+        Stretch(text.rectTransform, 28, 10);
 
-        var ph = MakeText(go.transform, placeholder, 46, TextAnchor.MiddleLeft, new Color(0.5f, 0.5f, 0.5f));
-        Stretch(ph.rectTransform, 24, 10);
+        var ph = MakeText(go.transform, placeholder, 38, TextAnchor.MiddleLeft, new Color(0.45f, 0.50f, 0.56f, 1f));
+        Stretch(ph.rectTransform, 28, 10);
 
         var input = go.GetComponent<InputField>();
-        input.targetGraphic = go.GetComponent<Image>();
+        input.targetGraphic = img;
         input.textComponent = text;
         input.placeholder = ph;
         return input;
+    }
+
+    static Sprite CreateRoundedSprite(int size, int radius)
+    {
+        var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        var pixels = new Color[size * size];
+        float r = radius;
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float dx = Mathf.Max(0f, Mathf.Max(r - x - 0.5f, x - (size - r - 0.5f)));
+                float dy = Mathf.Max(0f, Mathf.Max(r - y - 0.5f, y - (size - r - 0.5f)));
+                float dist = Mathf.Sqrt(dx * dx + dy * dy);
+                float alpha = Mathf.Clamp01(r - dist + 0.5f);
+                pixels[y * size + x] = new Color(1f, 1f, 1f, alpha);
+            }
+        }
+        tex.SetPixels(pixels);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0,
+                             SpriteMeshType.FullRect, new Vector4(radius, radius, radius, radius));
     }
 
     static void Stretch(RectTransform rt, float px, float py)
