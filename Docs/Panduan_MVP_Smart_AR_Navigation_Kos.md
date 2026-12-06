@@ -36,7 +36,7 @@ Panduan ini membawa proyek Unity yang sudah kamu siapkan (template AR Mobile, An
 
 **Sudah beres:**
 
-- Unity Editor 6000.3.24f1 dengan Android Build Support
+- Unity Editor 6000.6.12f1 (versi repo saat ini) dengan Android Build Support
 - Proyek dari template AR Mobile (folder `MarkerlessAR`), platform Android, ARCore aktif
 - Repo GitHub `smart-ar-navigation` terhubung dengan `.gitignore` Unity
 
@@ -59,7 +59,9 @@ GuidanceController (garis pemandu + penanda tujuan + deteksi tiba)
 
 ## 1. Siapkan scene demo
 
-1. Buka proyek di Unity Hub dengan editor 6000.3.24f1.
+Cara yang disarankan untuk repo ini: buka menu **Smart AR → Setup Kos MVP Scene**. Editor akan membuat `KosDemo`, material, dan konfigurasi demo dari template. Bagian manual di bawah tetap tersedia bila ingin memahami atau mengulang setup.
+
+1. Buka proyek di Unity Hub dengan editor 6000.6.12f1 (versi yang tercatat di `ProjectVersion.txt`).
 2. Di panel **Project**, masuk ke `Assets/Scenes`.
 3. Klik kanan **SampleScene**, pilih **Duplicate**, lalu ganti nama salinannya menjadi `KosDemo`.
 4. Klik dua kali `KosDemo` untuk membukanya. Jika ditanya menyimpan perubahan scene lama, pilih **Don't Save**.
@@ -900,26 +902,26 @@ git tag mvp-kos-v1
 git push origin mvp-kos-v1
 ```
 
-Tambahkan juga `README.md` baru di repositori yang berisi: deskripsi proyek, cara membuka dan membangun (versi Unity 6000.3.24f1, Android Build Support), cara memakai aplikasi, dan batasan MVP.
+README repo sudah memuat deskripsi proyek, versi Unity 6000.6.12f1, cara membuka dan menyiapkan scene, cara memakai aplikasi, serta batasan MVP.
 
 ---
 
 ## 12. Checklist MVP
 
 **Persiapan scene**
-- [ ] Scene `KosDemo` dibuat dan satu-satunya di Build Profiles
-- [ ] Object Spawner bawaan template dinonaktifkan
-- [ ] AR Plane Manager dan AR Raycast Manager ada di XR Origin
-- [ ] Tiga material dibuat dengan Render Face = Both
+- [x] Scene `KosDemo` dibuat dan satu-satunya di daftar scene build
+- [x] Object Spawner bawaan template dinonaktifkan
+- [x] AR Plane Manager dan AR Raycast Manager ada di XR Origin
+- [x] Tiga material dibuat dengan Render Face = Both
 
 **Kode**
-- [ ] Enam skrip dibuat tanpa error di Console
-- [ ] Objek `Demo` berisi `RoomManager`, `PlacementController`, `GuidanceController`, `DemoUI`
-- [ ] Semua slot material terisi
+- [x] Enam skrip dibuat dan lolos kompilasi C# di Unity
+- [x] Objek `Demo` berisi `RoomManager`, `PlacementController`, `GuidanceController`, `DemoUI`
+- [x] Semua slot material terisi
 - [ ] UI tampil di Game view saat Play
 
 **Build dan uji**
-- [ ] APK berhasil dibangun
+- [x] APK berhasil dibangun ke `Build/SmartARNavigation-KosMVP.apk`
 - [ ] APK terpasang dan berjalan di HP yang mendukung ARCore
 - [ ] Lantai terdeteksi dan ketukan menambah ruangan
 - [ ] Garis pemandu muncul menuju tujuan

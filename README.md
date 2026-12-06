@@ -64,7 +64,7 @@ Daftar lengkap beserta ID dan kriteria selesai ada di [dokumentasi utama](Docs/D
 
 | Kategori | Teknologi |
 |---|---|
-| Engine | Unity **6000.3.24f1** (LTS) |
+| Engine | Unity **6000.6.12f1** (versi proyek saat ini) |
 | Bahasa | C# |
 | Kerangka AR | AR Foundation 6.x + ARCore XR Plugin |
 | Geospatial (outdoor) | ARCore Extensions for AR Foundation (tahap 2) |
@@ -106,7 +106,7 @@ Seluruh dokumen berada di folder [`Docs/`](Docs/).
 
 | Kebutuhan | Keterangan |
 |---|---|
-| Unity Hub dan Unity Editor | Versi **6000.3.24f1** dengan modul **Android Build Support** (termasuk OpenJDK serta Android SDK & NDK Tools) |
+| Unity Hub dan Unity Editor | Versi **6000.6.12f1** (versi proyek saat ini) dengan modul **Android Build Support** (termasuk OpenJDK serta Android SDK & NDK Tools) |
 | Git | Untuk mengambil repositori ini |
 | Perangkat uji | Ponsel Android dengan dukungan **ARCore** dan **Google Play Services for AR** terbaru; cek di [daftar perangkat resmi](https://developers.google.com/ar/devices) |
 | Kabel USB | Dengan **Debugging USB** aktif di perangkat uji |
@@ -123,13 +123,14 @@ Seluruh dokumen berada di folder [`Docs/`](Docs/).
    ```
 
 2. Buka **Unity Hub**, tab **Projects**, klik **Add**, lalu pilih folder hasil clone.
-3. Buka dengan editor **6000.3.24f1**. Tunggu impor selesai (pembukaan pertama cukup lama).
-4. Buka scene demo di `Assets/Scenes/` (mis. `KosDemo.unity`).
+3. Buka dengan Unity Editor **6000.6.12f1**. Tunggu impor selesai (pembukaan pertama cukup lama).
+4. Buka `Assets/Scenes/KosDemo.unity`; scene demo dan material sudah disiapkan. Untuk membuat ulang scene dari template, pilih **Smart AR → Setup Kos MVP Scene**. Perintah ini menonaktifkan UI dan spawner template serta menetapkan `KosDemo` sebagai satu-satunya scene build.
+5. Pastikan XR Origin memiliki **AR Plane Manager**, **AR Raycast Manager**, dan **AR Camera Manager**.
 
 ### Build dan pasang di perangkat
 
-1. Buka **File, Build Profiles**, pilih **Android**, lalu pastikan scene demo tercentang.
-2. Sambungkan perangkat via USB, pilih di **Run Device**, lalu klik **Build And Run**. Atau klik **Build** untuk menghasilkan APK, lalu pasang:
+1. Untuk menghasilkan APK, pilih **Smart AR → Build Android MVP APK**. APK disimpan di `Build/SmartARNavigation-KosMVP.apk`. Alternatifnya, buka **File, Build Profiles**, pilih **Android**, pastikan `KosDemo` tercentang, lalu tekan **Build**.
+2. Untuk memasang APK, sambungkan perangkat via USB dan jalankan:
 
    ```
    adb install -r Builds\KosDemo.apk
@@ -172,7 +173,10 @@ Struktur folder skrip yang direncanakan dijelaskan di [dokumentasi utama, bagian
 
 - [x] Lingkungan pengembangan (Unity, Android, Git)
 - [x] Proyek dari template AR Mobile dan repositori GitHub
-- [ ] **MVP demo kos:** tambah ruangan, garis pemandu, penanda tiba
+- [x] **Kode MVP demo kos:** tambah ruangan, garis pemandu, penanda tiba, UI demo
+- [x] Scene `KosDemo` dan konfigurasi scene build
+- [x] APK Android berhasil dibangun
+- [ ] Uji perangkat fisik ARCore
 - [ ] Graf dan titik belok (Dijkstra)
 - [ ] Penyimpanan data dan gambar acuan
 - [ ] Survei kampus dan pengumpulan data
@@ -199,7 +203,7 @@ Pengujian mencakup fungsional, akurasi rute dan kedatangan, kondisi lingkungan, 
 - Simpan perubahan dengan pesan commit yang jelas, misalnya: `MVP demo kos: tambah ruangan dan garis pemandu`.
 - Beri tag pada titik rilis penting, misalnya `mvp-kos-v1`.
 - Jangan commit APK, folder `Library`, `Temp`, atau berkas `.csproj`/`.sln`.
-- Gunakan versi Unity yang sama (**6000.3.24f1**) agar proyek tidak berubah otomatis akibat perbedaan versi.
+- Gunakan versi Unity yang sama (**6000.6.12f1**) agar proyek tidak berubah otomatis akibat perbedaan versi.
 
 ---
 
