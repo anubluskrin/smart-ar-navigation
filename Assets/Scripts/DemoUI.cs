@@ -34,6 +34,12 @@ public class DemoUI : MonoBehaviour
     bool guiding;
     Vector3 pendingPoint;
 
+    // Lantai acuan (perkiraan): tinggi lantai tempat aplikasi pertama kali mendeteksi bidang.
+    const float EyeHeight = 1.4f;    // perkiraan tinggi kamera dari lantai (m)
+    const float FloorHeight = 3.0f;  // perkiraan tinggi antar lantai (m)
+    float baseFloorY;
+    bool baseFloorSet;
+
     public static bool IsPointerOverUI(Vector2 screenPos)
     {
         foreach (var rt in blockers)
@@ -79,7 +85,9 @@ public class DemoUI : MonoBehaviour
     }
 
     void Update()
+    
     {
+        CaptureBaseFloor();
         if (guiding)
         {
             var g = GuidanceController.Instance;
@@ -90,7 +98,13 @@ public class DemoUI : MonoBehaviour
             distanceText.color = g.Arrived ? AccentGreen : AccentGold;
             statusText.text = g.Arrived
                 ? "Anda sudah sampai di " + g.TargetName
-                : "Ikuti garis cyan di lantai menuju " + g.TargetName;
+                : "Ikuti garis biru di lantai menuju " + g.TargetName;
+            if (!g.Arrived && !g.SameFloor)
+            {
+                statusText.text = g.HeightDifference > 0f
+                    ? "Ruangan ini ada di lantai atas. Cari tangga naik."
+                    : "Ruangan ini ada di lantai bawah. Cari tangga turun.";
+            }
             return;
         }
 
@@ -106,7 +120,7 @@ public class DemoUI : MonoBehaviour
         {
             case Mode.Add:
                 statusText.text = namePanel.activeSelf
-                    ? "Masukkan nama ruangan lalu tekan Simpan"
+                    ? FloorLabel(pendingPoint.y) + " - masukkan nama lalu tekan Simpan"
                     : "Ketuk area lantai di depan pintu ruangan";
                 break;
             case Mode.Navigate:
@@ -116,6 +130,28 @@ public class DemoUI : MonoBehaviour
                 statusText.text = "Pilih Tambah Ruangan atau Navigasi";
                 break;
         }
+    }
+
+    void CaptureBaseFloor()
+    {
+        if (baseFloorSet) return;
+        if (planeManager == null || planeManager.trackables.count == 0) return;
+        var cam = Camera.main;
+        if (cam == null) return;
+        baseFloorY = cam.transform.position.y - EyeHeight;
+        baseFloorSet = true;
+    }
+
+    // 1 = lantai acuan, 2 = satu lantai di atasnya, 0 = satu lantai di bawahnya, dst.
+    int FloorIndexOf(float y)
+    {
+        return Mathf.RoundToInt((y - baseFloorY) / FloorHeight) + 1;
+    }
+
+    string FloorLabel(float y)
+    {
+        float dy = y - baseFloorY;
+        return "Lantai " + FloorIndexOf(y) + " (" + (dy >= 0f ? "+" : "") + dy.ToString("0.0") + " m)";
     }
 
     void OnRoomsUpdated()
@@ -208,7 +244,7 @@ public class DemoUI : MonoBehaviour
         foreach (var room in rooms)
         {
             var r = room;
-            var btn = MakeButton(listContent, "→  " + r.Name, new Color(0.11f, 0.36f, 0.52f, 1f), () => StartGuidance(r));
+            var btn = MakeButton(listContent, "→  " + r.Name + "   •   Lt " + FloorIndexOf(r.Position.y), new Color(0.11f, 0.36f, 0.52f, 1f), () => StartGuidance(r));
             btn.gameObject.AddComponent<LayoutElement>().preferredHeight = 112;
         }
     }

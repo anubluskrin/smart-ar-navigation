@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Menggambar garis pemandu ke ruangan tujuan, menampilkan penanda tujuan,
-// dan mendeteksi kedatangan.
+// dan mendeteksi kedatangan (dengan memperhatikan lantai/elevasi).
 public class GuidanceController : MonoBehaviour
 {
     public static GuidanceController Instance { get; private set; }
@@ -11,6 +11,10 @@ public class GuidanceController : MonoBehaviour
     [SerializeField] float arrivalDistance = 1.0f; // meter (jarak mendatar)
     [SerializeField] float lineWidth = 0.2f;       // meter
 
+    [Header("Deteksi lantai")]
+    [SerializeField] float eyeHeight = 1.4f;          // perkiraan tinggi kamera dari lantai (m)
+    [SerializeField] float sameFloorTolerance = 1.5f; // selisih tinggi maksimal dianggap satu lantai (m)
+
     Room target;
     LineRenderer line;
     GameObject marker;
@@ -18,7 +22,9 @@ public class GuidanceController : MonoBehaviour
 
     public bool Active => target != null;
     public bool Arrived { get; private set; }
-    public float Distance { get; private set; }
+    public float Distance { get; private set; }        // jarak mendatar (m)
+    public bool SameFloor { get; private set; } = true;
+    public float HeightDifference { get; private set; } // positif = tujuan lebih tinggi (m)
     public string TargetName => target != null ? target.Name : "";
 
     void Awake()
@@ -37,6 +43,8 @@ public class GuidanceController : MonoBehaviour
         StopGuidance();
         target = room;
         Arrived = false;
+        SameFloor = true;
+        HeightDifference = 0f;
 
         // Garis pemandu (rata di lantai)
         var lineGo = new GameObject("GuideLine");
@@ -64,6 +72,8 @@ public class GuidanceController : MonoBehaviour
     {
         target = null;
         Arrived = false;
+        SameFloor = true;
+        HeightDifference = 0f;
         if (line != null) Destroy(line.gameObject);
         if (marker != null) Destroy(marker);
         line = null;
@@ -83,7 +93,13 @@ public class GuidanceController : MonoBehaviour
         Vector3 flat = new Vector3(t.x - c.x, 0f, t.z - c.z);
         Distance = flat.magnitude;
 
-        if (!Arrived && Distance < arrivalDistance)
+        // perkiraan lantai pengguna dan selisih tinggi terhadap tujuan
+        float userFloorY = c.y - eyeHeight;
+        HeightDifference = t.y - userFloorY;
+        SameFloor = Mathf.Abs(HeightDifference) <= sameFloorTolerance;
+
+        // tiba hanya bila dekat secara mendatar DAN satu lantai
+        if (!Arrived && SameFloor && Distance < arrivalDistance)
         {
             Arrived = true;
             Handheld.Vibrate();
@@ -92,7 +108,8 @@ public class GuidanceController : MonoBehaviour
         line.enabled = !Arrived;
         if (!Arrived)
         {
-            float y = t.y + 0.02f; // sedikit di atas lantai
+            // satu lantai: garis di tinggi tujuan; beda lantai: garis di tinggi lantai pengguna
+            float y = (SameFloor ? t.y : userFloorY) + 0.02f;
             Vector3 start = new Vector3(c.x, y, c.z);
             if (Distance > 0.8f)
             {
