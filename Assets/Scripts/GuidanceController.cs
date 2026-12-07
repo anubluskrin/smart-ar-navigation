@@ -59,7 +59,6 @@ public class GuidanceController : MonoBehaviour
     {
         Instance = this;
         block = new MaterialPropertyBlock();
-        arrowMesh = CreateChevronMesh(arrowHalfWidth, arrowLength, arrowThickness);
 
         var shader = Shader.Find("Sprites/Default");
         arrowMaterial = shader != null ? new Material(shader) : lineMaterial;
@@ -81,21 +80,10 @@ public class GuidanceController : MonoBehaviour
         SameFloor = true;
         HeightDifference = 0f;
 
-        // Kumpulan panah (dipakai ulang, tidak dibuat tiap frame)
+        // Kumpulan panah (dibuat bertahap sesuai kebutuhan)
+        if (arrowMesh != null) Destroy(arrowMesh);
+        arrowMesh = CreateChevronMesh(arrowHalfWidth, arrowLength, arrowThickness);
         arrowRoot = new GameObject("GuideArrows");
-        int count = Mathf.CeilToInt(maxVisible / arrowSpacing) + 2;
-        for (int i = 0; i < count; i++)
-        {
-            var go = new GameObject("Arrow_" + i);
-            go.transform.SetParent(arrowRoot.transform, false);
-            go.AddComponent<MeshFilter>().sharedMesh = arrowMesh;
-            var mr = go.AddComponent<MeshRenderer>();
-            mr.sharedMaterial = arrowMaterial;
-            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            mr.receiveShadows = false;
-            go.SetActive(false);
-            pool.Add(new ArrowItem { go = go, tr = go.transform, renderer = mr });
-        }
 
         // Penanda tujuan: segitiga (piramida) terbalik
         marker = new GameObject("DestinationMarker");
@@ -151,9 +139,29 @@ public class GuidanceController : MonoBehaviour
         if (marker != null) marker.transform.Rotate(0f, 90f * Time.deltaTime, 0f, Space.World);
     }
 
+        const int MaxArrows = 90;
+
+    void EnsurePool(int needed)
+    {
+        if (arrowRoot == null) return;
+        while (pool.Count < needed)
+        {
+            var go = new GameObject("Arrow_" + pool.Count);
+            go.transform.SetParent(arrowRoot.transform, false);
+            go.AddComponent<MeshFilter>().sharedMesh = arrowMesh;
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = arrowMaterial;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            mr.receiveShadows = false;
+            go.SetActive(false);
+            pool.Add(new ArrowItem { go = go, tr = go.transform, renderer = mr });
+        }
+    }
+
     void UpdateArrows(Vector3 t, float userFloorY)
     {
         int shown = 0;
+        float spacing = Mathf.Max(0.15f, arrowSpacing);
 
         if (!Arrived && Distance > 0.01f)
         {
@@ -167,14 +175,16 @@ public class GuidanceController : MonoBehaviour
             float y = (SameFloor ? t.y : userFloorY) + 0.02f;
             Vector3 anchor = new Vector3(t.x, y, t.z);
 
-            // Panah dipasang pada jarak tetap dari tujuan, sehingga tetap diam
-            // di lantai saat pengguna berjalan mendekat.
-            int kMin = Mathf.Max(0, Mathf.CeilToInt((Distance - maxVisible - endOffset) / arrowSpacing));
-            int kMax = Mathf.FloorToInt((Distance - minAhead - endOffset) / arrowSpacing);
+            int kMin = Mathf.Max(0, Mathf.CeilToInt((Distance - maxVisible - endOffset) / spacing));
+            int kMax = Mathf.FloorToInt((Distance - minAhead - endOffset) / spacing);
+
+            // batasi jumlah panah; yang dibuang adalah yang paling jauh dari pengguna
+            if (kMax - kMin + 1 > MaxArrows) kMin = kMax - MaxArrows + 1;
+            EnsurePool(Mathf.Max(0, kMax - kMin + 1));
 
             for (int k = kMin; k <= kMax && shown < pool.Count; k++)
             {
-                float dTarget = endOffset + k * arrowSpacing;
+                float dTarget = endOffset + k * spacing;
                 float userDist = Distance - dTarget;
 
                 // memudar di dekat kaki pengguna dan di kejauhan
