@@ -1,28 +1,56 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-// Menggambar garis pemandu ke ruangan tujuan, menampilkan penanda tujuan,
-// dan mendeteksi kedatangan (dengan memperhatikan lantai/elevasi).
+// Garis pemandu berupa deretan panah chevron di lantai dengan efek "bernapas",
+// penanda tujuan, dan deteksi kedatangan (memperhatikan lantai/elevasi).
 public class GuidanceController : MonoBehaviour
 {
     public static GuidanceController Instance { get; private set; }
 
-    [SerializeField] Material lineMaterial;
+    [SerializeField] Material lineMaterial;        // cadangan bila shader Sprites/Default tidak ditemukan
     [SerializeField] Material destinationMaterial;
     [SerializeField] float arrivalDistance = 1.0f; // meter (jarak mendatar)
-    [SerializeField] float lineWidth = 0.2f;       // meter
+
+    [Header("Panah pemandu")]
+    [SerializeField] float arrowSpacing = 0.2f;     // jarak antar panah (m)
+    [SerializeField] float arrowHalfWidth = 0.30f;  // setengah lebar panah (m)
+    [SerializeField] float arrowLength = 0.30f;     // panjang ujung panah (m)
+    [SerializeField] float arrowThickness = 0.10f;  // ketebalan lengan panah (m)
+    [SerializeField] float endOffset = 0.8f;        // panah terdekat dari tujuan (m)
+    [SerializeField] float minAhead = 0.7f;         // panah terdekat dari pengguna (m)
+    [SerializeField] float maxVisible = 9f;         // panah terjauh yang terlihat (m)
+    [SerializeField] Color baseColor = new Color(0.05f, 0.85f, 1f, 1f);
+    [SerializeField] Color glowColor = new Color(0.75f, 1f, 1f, 1f);
+
+    [Header("Efek bernapas")]
+    [SerializeField] float breathSpeed = 3.0f;      // kecepatan gelombang
+    [SerializeField] float wavePhase = 0.7f;        // jeda antar panah (kecil = gelombang lebar)
+    [SerializeField] float minAlpha = 0.35f;        // keterangan terendah panah
+    [SerializeField] float scaleAmount = 0.2f;      // besar denyut ukuran panah
 
     [Header("Deteksi lantai")]
     [SerializeField] float eyeHeight = 1.4f;          // perkiraan tinggi kamera dari lantai (m)
     [SerializeField] float sameFloorTolerance = 1.5f; // selisih tinggi maksimal dianggap satu lantai (m)
 
+    class ArrowItem
+    {
+        public GameObject go;
+        public Transform tr;
+        public MeshRenderer renderer;
+    }
+
     Room target;
-    LineRenderer line;
     GameObject marker;
+    GameObject arrowRoot;
+    readonly List<ArrowItem> pool = new List<ArrowItem>();
+    Mesh arrowMesh;
+    Material arrowMaterial;
+    MaterialPropertyBlock block;
     Camera cam;
 
     public bool Active => target != null;
     public bool Arrived { get; private set; }
-    public float Distance { get; private set; }        // jarak mendatar (m)
+    public float Distance { get; private set; }         // jarak mendatar (m)
     public bool SameFloor { get; private set; } = true;
     public float HeightDifference { get; private set; } // positif = tujuan lebih tinggi (m)
     public string TargetName => target != null ? target.Name : "";
@@ -30,11 +58,18 @@ public class GuidanceController : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        block = new MaterialPropertyBlock();
+        arrowMesh = CreateChevronMesh(arrowHalfWidth, arrowLength, arrowThickness);
+
+        var shader = Shader.Find("Sprites/Default");
+        arrowMaterial = shader != null ? new Material(shader) : lineMaterial;
     }
 
     void OnDestroy()
     {
         if (Instance == this) Instance = null;
+        if (arrowMesh != null) Destroy(arrowMesh);
+        if (arrowMaterial != null && arrowMaterial != lineMaterial) Destroy(arrowMaterial);
     }
 
     public void StartGuidance(Room room)
@@ -46,19 +81,21 @@ public class GuidanceController : MonoBehaviour
         SameFloor = true;
         HeightDifference = 0f;
 
-        // Garis pemandu (rata di lantai)
-        var lineGo = new GameObject("GuideLine");
-        lineGo.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-        line = lineGo.AddComponent<LineRenderer>();
-        line.useWorldSpace = true;
-        line.positionCount = 2;
-        line.alignment = LineAlignment.TransformZ;
-        line.widthMultiplier = lineWidth;
-        line.material = lineMaterial != null ? lineMaterial : new Material(Shader.Find("Sprites/Default"));
-        line.startColor = Color.cyan;
-        line.endColor = Color.cyan;
-        line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        line.receiveShadows = false;
+        // Kumpulan panah (dipakai ulang, tidak dibuat tiap frame)
+        arrowRoot = new GameObject("GuideArrows");
+        int count = Mathf.CeilToInt(maxVisible / arrowSpacing) + 2;
+        for (int i = 0; i < count; i++)
+        {
+            var go = new GameObject("Arrow_" + i);
+            go.transform.SetParent(arrowRoot.transform, false);
+            go.AddComponent<MeshFilter>().sharedMesh = arrowMesh;
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = arrowMaterial;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            mr.receiveShadows = false;
+            go.SetActive(false);
+            pool.Add(new ArrowItem { go = go, tr = go.transform, renderer = mr });
+        }
 
         // Penanda tujuan: segitiga (piramida) terbalik
         marker = new GameObject("DestinationMarker");
@@ -74,9 +111,10 @@ public class GuidanceController : MonoBehaviour
         Arrived = false;
         SameFloor = true;
         HeightDifference = 0f;
-        if (line != null) Destroy(line.gameObject);
+        if (arrowRoot != null) Destroy(arrowRoot);
         if (marker != null) Destroy(marker);
-        line = null;
+        pool.Clear();
+        arrowRoot = null;
         marker = null;
     }
 
@@ -105,26 +143,95 @@ public class GuidanceController : MonoBehaviour
             Handheld.Vibrate();
         }
 
-        line.enabled = !Arrived;
-        if (!Arrived)
-        {
-            // satu lantai: garis di tinggi tujuan; beda lantai: garis di tinggi lantai pengguna
-            float y = (SameFloor ? t.y : userFloorY) + 0.02f;
-            Vector3 start = new Vector3(c.x, y, c.z);
-            if (Distance > 0.8f)
-            {
-                // mulai garis sedikit di depan pengguna
-                Vector3 fwd = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up);
-                if (fwd.sqrMagnitude > 0.001f) start += fwd.normalized * 0.5f;
-            }
-            line.SetPosition(0, start);
-            line.SetPosition(1, new Vector3(t.x, y, t.z));
-        }
+        UpdateArrows(t, userFloorY);
 
         // Penanda tujuan melayang, naik turun, dan berputar
         float bob = Mathf.Sin(Time.time * 2f) * 0.06f;
         if (marker != null) marker.transform.position = t + Vector3.up * (1.2f + bob);
         if (marker != null) marker.transform.Rotate(0f, 90f * Time.deltaTime, 0f, Space.World);
+    }
+
+    void UpdateArrows(Vector3 t, float userFloorY)
+    {
+        int shown = 0;
+
+        if (!Arrived && Distance > 0.01f)
+        {
+            Vector3 c = cam.transform.position;
+
+            // arah dari tujuan ke pengguna (mendatar); panah menghadap sebaliknya
+            Vector3 back = new Vector3(c.x - t.x, 0f, c.z - t.z).normalized;
+            Quaternion rot = Quaternion.LookRotation(-back, Vector3.up);
+
+            // satu lantai: di tinggi tujuan; beda lantai: di tinggi lantai pengguna
+            float y = (SameFloor ? t.y : userFloorY) + 0.02f;
+            Vector3 anchor = new Vector3(t.x, y, t.z);
+
+            // Panah dipasang pada jarak tetap dari tujuan, sehingga tetap diam
+            // di lantai saat pengguna berjalan mendekat.
+            int kMin = Mathf.Max(0, Mathf.CeilToInt((Distance - maxVisible - endOffset) / arrowSpacing));
+            int kMax = Mathf.FloorToInt((Distance - minAhead - endOffset) / arrowSpacing);
+
+            for (int k = kMin; k <= kMax && shown < pool.Count; k++)
+            {
+                float dTarget = endOffset + k * arrowSpacing;
+                float userDist = Distance - dTarget;
+
+                // memudar di dekat kaki pengguna dan di kejauhan
+                float fadeIn = Mathf.Clamp01((userDist - minAhead) / 1.0f);
+                float fadeOut = Mathf.Clamp01((maxVisible - userDist) / 3.0f);
+
+                // gelombang merambat ke arah tujuan
+                float wave = 0.5f + 0.5f * Mathf.Sin(Time.time * breathSpeed + k * wavePhase);
+                float alpha = Mathf.Lerp(minAlpha, 1f, wave) * fadeIn * fadeOut;
+
+                Color col = Color.Lerp(baseColor, glowColor, wave * wave);
+                col.a = alpha;
+
+                var item = pool[shown++];
+                if (!item.go.activeSelf) item.go.SetActive(true);
+
+                float s = 1f + scaleAmount * (wave - 0.5f) * 2f;
+                item.tr.SetPositionAndRotation(anchor + back * dTarget, rot);
+                item.tr.localScale = new Vector3(s, 1f, s);
+
+                block.SetColor("_Color", col);      // Sprites/Default
+                block.SetColor("_BaseColor", col);  // cadangan: URP Unlit
+                item.renderer.SetPropertyBlock(block);
+            }
+        }
+
+        // matikan panah yang tidak dipakai
+        for (int i = shown; i < pool.Count; i++)
+        {
+            if (pool[i].go.activeSelf) pool[i].go.SetActive(false);
+        }
+    }
+
+    // Chevron "^" rata di bidang X-Z, ujung menghadap +Z.
+    static Mesh CreateChevronMesh(float halfWidth, float length, float thickness)
+    {
+        var mesh = new Mesh();
+        mesh.vertices = new[]
+        {
+            new Vector3(-halfWidth, 0f, 0f),                 // 0 kiri luar
+            new Vector3(0f, 0f, length),                     // 1 ujung luar
+            new Vector3(halfWidth, 0f, 0f),                  // 2 kanan luar
+            new Vector3(halfWidth, 0f, -thickness),          // 3 kanan dalam
+            new Vector3(0f, 0f, length - thickness),         // 4 ujung dalam
+            new Vector3(-halfWidth, 0f, -thickness)          // 5 kiri dalam
+        };
+        mesh.triangles = new[]
+        {
+            1, 2, 3,   1, 3, 4,   // lengan kanan
+            0, 1, 4,   0, 4, 5    // lengan kiri
+        };
+        mesh.normals = new[]
+        {
+            Vector3.up, Vector3.up, Vector3.up, Vector3.up, Vector3.up, Vector3.up
+        };
+        mesh.RecalculateBounds();
+        return mesh;
     }
 
     // Ujung runcing di bawah, alas di atas.
