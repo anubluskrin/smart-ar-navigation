@@ -140,13 +140,13 @@ Seluruh dokumen berada di folder [`Docs/`](Docs/).
 
 Langkah rinci beserta pemecahan masalah ada di [Panduan MVP Demo Kos](Docs/Panduan_MVP_Smart_AR_Navigation_Kos.md).
 
-### Cara memakai (demo kos)
+### Cara memakai (demo kos & Gedung Pattimura)
 
 1. Arahkan kamera ke lantai dan gerakkan ponsel perlahan sampai lantai terdeteksi.
-2. Tekan **Tambah Ruangan**, ketuk lantai di depan pintu sebuah ruangan, lalu beri nama.
-3. Ulangi untuk beberapa ruangan.
-4. Tekan **Navigasi**, pilih ruangan tujuan, lalu ikuti garis di lantai.
-5. Saat tiba, garis hilang dan penanda tujuan muncul bersama tulisan **TIBA**.
+2. **Mode manual (demo kos):** tekan **+ Tambah**, ketuk lantai di depan pintu ruangan, lalu beri nama.
+3. **Mode Gedung Pattimura (Lantai 1–3):** berdiri di lobi tengah menghadap koridor, tekan **Pattimura** untuk memuat 81 node graf (`pattimura_graph.json`), lalu tekan **Kalibrasi** kapan saja di lobi lantai terkait untuk menyelaraskan posisi.
+4. Tekan **Navigasi**, pilih ruangan tujuan, lalu ikuti panah chevron di lantai (melewati lorong dan tangga bila beda lantai).
+5. Saat tiba di lantai dan titik tujuan, panah berhenti dan penanda tujuan muncul bersama tulisan **TIBA!**.
 
 ---
 
@@ -156,7 +156,8 @@ Langkah rinci beserta pemecahan masalah ada di [Panduan MVP Demo Kos](Docs/Pandu
 smart-ar-navigation/
  ├─ Assets/               # skrip, scene, material, aset template
  │   ├─ Scenes/           # KosDemo (tahap 1), Campus (tahap 2)
- │   ├─ Scripts/          # logika aplikasi (C#)
+ │   ├─ Scripts/          # logika aplikasi (C#), termasuk RouteService (Dijkstra)
+ │   ├─ StreamingAssets/  # data graf JSON (pattimura_graph.json)
  │   └─ Materials/        # material garis dan penanda
  ├─ Packages/             # manifest.json (AR Foundation, ARCore, dst.)
  ├─ ProjectSettings/      # pengaturan proyek Unity
@@ -173,13 +174,13 @@ Struktur folder skrip yang direncanakan dijelaskan di [dokumentasi utama, bagian
 
 - [x] Lingkungan pengembangan (Unity, Android, Git)
 - [x] Proyek dari template AR Mobile dan repositori GitHub
-- [x] **Kode MVP demo kos:** tambah ruangan, garis pemandu, penanda tiba, UI demo
+- [x] **Kode MVP demo kos:** tambah ruangan, panah pemandu chevron, deteksi lantai/elevasi, penanda tiba, UI SafeArea
 - [x] Scene `KosDemo` dan konfigurasi scene build
-- [x] APK Android berhasil dibangun
-- [ ] Uji perangkat fisik ARCore
-- [ ] Graf dan titik belok (Dijkstra)
-- [ ] Penyimpanan data dan gambar acuan
-- [ ] Survei kampus dan pengumpulan data
+- [x] APK Android berhasil dibangun (`Build/SmartARNavigation-KosMVP.apk`)
+- [x] Uji perangkat fisik ARCore (demo kos lintas lantai)
+- [x] **Graf dan titik belok (Dijkstra):** `BuildingGraphData`, `RouteService`, dan pemetaan awal Gedung Pattimura Lantai 1–3 (`pattimura_graph.json`)
+- [ ] Penyimpanan data permanen dan gambar acuan (`ARTrackedImageManager` anti-drift di tangga)
+- [ ] Survei kampus lanjutan dan pengumpulan data outdoor
 - [ ] Navigasi outdoor (Geospatial)
 - [ ] Navigasi indoor dengan marker checkpoint
 - [ ] Transisi outdoor ke indoor

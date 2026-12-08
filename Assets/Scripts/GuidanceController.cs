@@ -43,10 +43,12 @@ public class GuidanceController : MonoBehaviour
     GameObject marker;
     GameObject arrowRoot;
     readonly List<ArrowItem> pool = new List<ArrowItem>();
+    readonly List<GraphNode> activePath = new List<GraphNode>();
     Mesh arrowMesh;
     Material arrowMaterial;
     MaterialPropertyBlock block;
     Camera cam;
+    float routeTimer;
 
     public bool Active => target != null;
     public bool Arrived { get; private set; }
@@ -54,6 +56,7 @@ public class GuidanceController : MonoBehaviour
     public bool SameFloor { get; private set; } = true;
     public float HeightDifference { get; private set; } // positif = tujuan lebih tinggi (m)
     public string TargetName => target != null ? target.Name : "";
+    public string NextWaypointLabel { get; private set; } = "";
 
     void Awake()
     {
@@ -79,6 +82,9 @@ public class GuidanceController : MonoBehaviour
         Arrived = false;
         SameFloor = true;
         HeightDifference = 0f;
+        NextWaypointLabel = "";
+        activePath.Clear();
+        routeTimer = 0f;
 
         // Kumpulan panah (dibuat bertahap sesuai kebutuhan)
         if (arrowMesh != null) Destroy(arrowMesh);
@@ -112,31 +118,92 @@ public class GuidanceController : MonoBehaviour
         if (cam == null) cam = Camera.main;
         if (cam == null) return;
 
+        if (target.Marker != null)
+            target.Position = target.Marker.transform.position;
+
         Vector3 c = cam.transform.position;
         Vector3 t = target.Position;
+        float userFloorY = c.y - eyeHeight;
 
-        // jarak mendatar (abaikan tinggi)
-        Vector3 flat = new Vector3(t.x - c.x, 0f, t.z - c.z);
-        Distance = flat.magnitude;
+        Vector3 guideTarget = t;
+        if (!string.IsNullOrEmpty(target.NodeId) && RoomManager.Instance != null &&
+            RoomManager.Instance.CurrentGraph != null && RoomManager.Instance.BuildingRoot != null)
+        {
+            guideTarget = ResolveGraphWaypoint(c, userFloorY, t);
+        }
+        else
+        {
+            NextWaypointLabel = "";
+        }
+
+        // jarak mendatar ke tujuan akhir (atau waypoint aktif bila sedang di rute graf)
+        Vector3 flatToFinal = new Vector3(t.x - c.x, 0f, t.z - c.z);
+        float finalDistance = flatToFinal.magnitude;
+
+        Vector3 flatToGuide = new Vector3(guideTarget.x - c.x, 0f, guideTarget.z - c.z);
+        Distance = flatToGuide.magnitude;
 
         // perkiraan lantai pengguna dan selisih tinggi terhadap tujuan
-        float userFloorY = c.y - eyeHeight;
         HeightDifference = t.y - userFloorY;
         SameFloor = Mathf.Abs(HeightDifference) <= sameFloorTolerance;
 
-        // tiba hanya bila dekat secara mendatar DAN satu lantai
-        if (!Arrived && SameFloor && Distance < arrivalDistance)
+        // tiba hanya bila dekat secara mendatar dengan tujuan akhir DAN satu lantai
+        if (!Arrived && SameFloor && finalDistance < arrivalDistance)
         {
             Arrived = true;
             Handheld.Vibrate();
         }
 
-        UpdateArrows(t, userFloorY);
+        UpdateArrows(guideTarget, userFloorY);
 
         // Penanda tujuan melayang, naik turun, dan berputar
         float bob = Mathf.Sin(Time.time * 2f) * 0.06f;
         if (marker != null) marker.transform.position = t + Vector3.up * (1.2f + bob);
         if (marker != null) marker.transform.Rotate(0f, 90f * Time.deltaTime, 0f, Space.World);
+    }
+
+    Vector3 ResolveGraphWaypoint(Vector3 camWorld, float userFloorY, Vector3 fallbackWorld)
+    {
+        var rm = RoomManager.Instance;
+        var graph = rm.CurrentGraph;
+        var root = rm.BuildingRoot;
+
+        routeTimer -= Time.deltaTime;
+        if (routeTimer <= 0f || activePath.Count == 0)
+        {
+            routeTimer = 0.4f;
+            Vector3 localUser = root.InverseTransformPoint(new Vector3(camWorld.x, userFloorY, camWorld.z));
+            int estFloor = Mathf.Clamp(Mathf.RoundToInt(localUser.y / Mathf.Max(1f, graph.floorHeight)) + 1, 1, 3);
+            var startNode = RouteService.FindNearestNode(graph, localUser, estFloor);
+            if (startNode != null)
+            {
+                var path = RouteService.ShortestPath(graph, startNode.id, target.NodeId);
+                activePath.Clear();
+                activePath.AddRange(path);
+            }
+        }
+
+        if (activePath.Count == 0)
+        {
+            NextWaypointLabel = "";
+            return fallbackWorld;
+        }
+
+        int idx = 0;
+        while (idx < activePath.Count - 1)
+        {
+            Vector3 wpWorld = root.TransformPoint(activePath[idx].position);
+            Vector2 d = new Vector2(wpWorld.x - camWorld.x, wpWorld.z - camWorld.z);
+            bool sameH = Mathf.Abs(wpWorld.y - userFloorY) <= sameFloorTolerance;
+            if (sameH && d.magnitude < 1.3f)
+                idx++;
+            else
+                break;
+        }
+
+        var nextNode = activePath[idx];
+        NextWaypointLabel = nextNode.name;
+        return root.TransformPoint(nextNode.position);
     }
 
         const int MaxArrows = 90;

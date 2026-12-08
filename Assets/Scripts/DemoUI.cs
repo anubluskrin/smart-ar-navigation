@@ -24,8 +24,8 @@ public class DemoUI : MonoBehaviour
     Sprite roundedSprite;
     Text statusText, roomCountText, distanceText, targetTitleText;
     GameObject bottomBar, namePanel, listPanel, hudPanel;
-    Image addBtnImg, navBtnImg;
-    Text addBtnText, navBtnText;
+    Image addBtnImg, navBtnImg, graphBtnImg;
+    Text addBtnText, navBtnText, graphBtnText;
     InputField nameInput;
     Transform listContent;
     ARPlaneManager planeManager;
@@ -98,7 +98,9 @@ public class DemoUI : MonoBehaviour
             distanceText.color = g.Arrived ? AccentGreen : AccentGold;
             statusText.text = g.Arrived
                 ? "Anda sudah sampai di " + g.TargetName
-                : "Ikuti garis biru di lantai menuju " + g.TargetName;
+                : !string.IsNullOrEmpty(g.NextWaypointLabel)
+                    ? "Ikuti panah menuju " + g.NextWaypointLabel
+                    : "Ikuti garis biru di lantai menuju " + g.TargetName;
             if (!g.Arrived && !g.SameFloor)
             {
                 statusText.text = g.HeightDifference > 0f
@@ -175,7 +177,7 @@ public class DemoUI : MonoBehaviour
         if (navBtnImg != null)
             navBtnImg.color = (m == Mode.Navigate) ? new Color(0.12f, 0.76f, 0.94f, 1f) : AccentCyan;
         if (addBtnText != null)
-            addBtnText.text = (m == Mode.Add) ? "Ketuk Lantai..." : "+ Tambah Ruangan";
+            addBtnText.text = (m == Mode.Add) ? "Ketuk Lantai..." : "+ Tambah";
         if (navBtnText != null)
             navBtnText.text = (m == Mode.Navigate) ? "Tutup Daftar" : "Navigasi";
     }
@@ -227,6 +229,31 @@ public class DemoUI : MonoBehaviour
         SetMode(Mode.None);
     }
 
+    void OnLoadOrAlignPattimura()
+    {
+        var rm = RoomManager.Instance;
+        if (rm == null) return;
+
+        int estFloor = 1;
+        if (Camera.main != null && baseFloorSet)
+            estFloor = Mathf.Clamp(FloorIndexOf(Camera.main.transform.position.y - EyeHeight), 1, 3);
+
+        if (!rm.IsGraphLoaded)
+        {
+            rm.LoadBuildingGraph("pattimura_graph.json", estFloor, (ok, msg) =>
+            {
+                if (statusText != null) statusText.text = msg;
+                if (ok && graphBtnText != null) graphBtnText.text = "Kalibrasi";
+                if (ok) SetMode(Mode.Navigate);
+            });
+        }
+        else
+        {
+            rm.AlignBuildingToCamera(estFloor);
+            if (statusText != null) statusText.text = "Lobi Lt." + estFloor + " diselaraskan ke posisi Anda";
+        }
+    }
+
     void RebuildList()
     {
         if (listContent == null || RoomManager.Instance == null) return;
@@ -244,7 +271,8 @@ public class DemoUI : MonoBehaviour
         foreach (var room in rooms)
         {
             var r = room;
-            var btn = MakeButton(listContent, "→  " + r.Name + "   •   Lt " + FloorIndexOf(r.Position.y), new Color(0.11f, 0.36f, 0.52f, 1f), () => StartGuidance(r));
+            int fl = !string.IsNullOrEmpty(r.NodeId) ? r.Floor : FloorIndexOf(r.Position.y);
+            var btn = MakeButton(listContent, "→  " + r.Name + "   •   Lt " + fl, new Color(0.11f, 0.36f, 0.52f, 1f), () => StartGuidance(r));
             btn.gameObject.AddComponent<LayoutElement>().preferredHeight = 112;
         }
     }
@@ -320,12 +348,15 @@ public class DemoUI : MonoBehaviour
         bottomBar = bottom.gameObject;
         var row = bottom.gameObject.AddComponent<HorizontalLayoutGroup>();
         SetupGroup(row, 22);
-        var addBtn = MakeButton(bottom, "+ Tambah Ruangan", AccentGreen,
+        var addBtn = MakeButton(bottom, "+ Tambah", AccentGreen,
                                 () => SetMode(mode == Mode.Add ? Mode.None : Mode.Add), out addBtnText);
         addBtnImg = addBtn.GetComponent<Image>();
         var navBtn = MakeButton(bottom, "Navigasi", AccentCyan,
                                 () => SetMode(mode == Mode.Navigate ? Mode.None : Mode.Navigate), out navBtnText);
         navBtnImg = navBtn.GetComponent<Image>();
+        var graphBtn = MakeButton(bottom, "Pattimura", new Color(0.45f, 0.32f, 0.78f, 1f),
+                                  OnLoadOrAlignPattimura, out graphBtnText);
+        graphBtnImg = graphBtn.GetComponent<Image>();
 
         // Scrollable room list panel
         var list = MakeCard(root, "ListPanel", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0),

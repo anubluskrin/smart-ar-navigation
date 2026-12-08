@@ -1,0 +1,1379 @@
+{
+  "buildingName": "Gedung Pattimura (Lantai 1-3)",
+  "floorHeight": 3.8,
+  "nodes": [
+    {
+      "id": "F1_LOBBY",
+      "name": "Lt.1 Lobi Tengah",
+      "floor": 1,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "F1_STAIR",
+      "name": "Lt.1 Tangga",
+      "floor": 1,
+      "type": "STAIR",
+      "position": {
+        "x": -7.9,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "F1_WC_N",
+      "name": "Lt.1 WC Utara",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 6.2
+      }
+    },
+    {
+      "id": "F1_WC_S",
+      "name": "Lt.1 WC Selatan",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -6.2
+      }
+    },
+    {
+      "id": "F1_CN1",
+      "name": "Lt.1 Koridor Utara 1",
+      "floor": 1,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F1_CN2",
+      "name": "Lt.1 Koridor Utara 2",
+      "floor": 1,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F1_CN3",
+      "name": "Lt.1 Koridor Utara 3",
+      "floor": 1,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F1_CN4",
+      "name": "Lt.1 Koridor Utara 4",
+      "floor": 1,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 30
+      }
+    },
+    {
+      "id": "F1_LN1",
+      "name": "Lt.1 PATT 1-2A",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F1_RN1",
+      "name": "Lt.1 PATT 1-3A",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F1_LN2",
+      "name": "Lt.1 PATT 1-2B",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F1_RN2",
+      "name": "Lt.1 PATT 1-3B",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F1_LN3",
+      "name": "Lt.1 PATT 1-2C",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F1_RN3",
+      "name": "Lt.1 PATT 1-3C",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F1_LN4",
+      "name": "Lt.1 PATT 1-2D",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": 30
+      }
+    },
+    {
+      "id": "F1_RN4",
+      "name": "Lt.1 PATT 1-3D",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": 30
+      }
+    },
+    {
+      "id": "F1_CS1",
+      "name": "Lt.1 Koridor Selatan 1",
+      "floor": 1,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -8.4
+      }
+    },
+    {
+      "id": "F1_CS2",
+      "name": "Lt.1 Koridor Selatan 2",
+      "floor": 1,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F1_CS3",
+      "name": "Lt.1 Koridor Selatan 3",
+      "floor": 1,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F1_CS4",
+      "name": "Lt.1 Koridor Selatan 4",
+      "floor": 1,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -30.2
+      }
+    },
+    {
+      "id": "F1_LS1",
+      "name": "Lt.1 Ruang Seminar A",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": -8.4
+      }
+    },
+    {
+      "id": "F1_LS2",
+      "name": "Lt.1 Lab Cloud",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F1_LS3",
+      "name": "Lt.1 Lab Robotik",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F1_LS4",
+      "name": "Lt.1 Ruang Seminar B",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 0,
+        "z": -30.2
+      }
+    },
+    {
+      "id": "F1_RS1",
+      "name": "Lt.1 Lab Komputasi",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F1_RS2",
+      "name": "Lt.1 Lab Jaringan",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F1_RS3",
+      "name": "Lt.1 Lab IoT",
+      "floor": 1,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 0,
+        "z": -30.2
+      }
+    },
+    {
+      "id": "F2_LOBBY",
+      "name": "Lobi Tengah",
+      "floor": 2,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 3.8,
+        "z": 0
+      }
+    },
+    {
+      "id": "F2_STAIR",
+      "name": "Tangga",
+      "floor": 2,
+      "type": "STAIR",
+      "position": {
+        "x": -7.9,
+        "y": 3.8,
+        "z": 0
+      }
+    },
+    {
+      "id": "F2_WC_N",
+      "name": "WC Utara",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": 0,
+        "y": 3.8,
+        "z": 6.2
+      }
+    },
+    {
+      "id": "F2_WC_S",
+      "name": "WC Selatan",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": 0,
+        "y": 3.8,
+        "z": -6.2
+      }
+    },
+    {
+      "id": "F2_CN1",
+      "name": "Koridor Utara 1",
+      "floor": 2,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 3.8,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F2_CN2",
+      "name": "Koridor Utara 2",
+      "floor": 2,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 3.8,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F2_CN3",
+      "name": "Koridor Utara 3",
+      "floor": 2,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 3.8,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F2_CN4",
+      "name": "Koridor Utara 4",
+      "floor": 2,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 3.8,
+        "z": 30
+      }
+    },
+    {
+      "id": "F2_LN1",
+      "name": "PATT 1-2A",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 3.8,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F2_RN1",
+      "name": "PATT 1-3A",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 3.8,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F2_LN2",
+      "name": "PATT 1-2B",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 3.8,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F2_RN2",
+      "name": "PATT 1-3B",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 3.8,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F2_LN3",
+      "name": "PATT 1-2C",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 3.8,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F2_RN3",
+      "name": "PATT 1-3C",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 3.8,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F2_LN4",
+      "name": "PATT 1-2D",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 3.8,
+        "z": 30
+      }
+    },
+    {
+      "id": "F2_RN4",
+      "name": "PATT 1-3D",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 3.8,
+        "z": 30
+      }
+    },
+    {
+      "id": "F2_CS1",
+      "name": "Koridor Selatan 1",
+      "floor": 2,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 3.8,
+        "z": -8.4
+      }
+    },
+    {
+      "id": "F2_CS2",
+      "name": "Koridor Selatan 2",
+      "floor": 2,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 3.8,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F2_CS3",
+      "name": "Koridor Selatan 3",
+      "floor": 2,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 3.8,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F2_CS4",
+      "name": "Koridor Selatan 4",
+      "floor": 2,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 3.8,
+        "z": -30.2
+      }
+    },
+    {
+      "id": "F2_LS1",
+      "name": "Ruang Seminar A",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 3.8,
+        "z": -8.4
+      }
+    },
+    {
+      "id": "F2_LS2",
+      "name": "Lab Cloud",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 3.8,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F2_LS3",
+      "name": "Lab Robotik",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 3.8,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F2_LS4",
+      "name": "Ruang Seminar B",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 3.8,
+        "z": -30.2
+      }
+    },
+    {
+      "id": "F2_RS1",
+      "name": "Lab Komputasi",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 3.8,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F2_RS2",
+      "name": "Lab Jaringan",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 3.8,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F2_RS3",
+      "name": "Lab IoT",
+      "floor": 2,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 3.8,
+        "z": -30.2
+      }
+    },
+    {
+      "id": "F3_LOBBY",
+      "name": "Lt.3 Lobi Tengah",
+      "floor": 3,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": 0
+      }
+    },
+    {
+      "id": "F3_STAIR",
+      "name": "Lt.3 Tangga",
+      "floor": 3,
+      "type": "STAIR",
+      "position": {
+        "x": -7.9,
+        "y": 7.6,
+        "z": 0
+      }
+    },
+    {
+      "id": "F3_WC_N",
+      "name": "Lt.3 WC Utara",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": 6.2
+      }
+    },
+    {
+      "id": "F3_WC_S",
+      "name": "Lt.3 WC Selatan",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": -6.2
+      }
+    },
+    {
+      "id": "F3_CN1",
+      "name": "Lt.3 Koridor Utara 1",
+      "floor": 3,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F3_CN2",
+      "name": "Lt.3 Koridor Utara 2",
+      "floor": 3,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F3_CN3",
+      "name": "Lt.3 Koridor Utara 3",
+      "floor": 3,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F3_CN4",
+      "name": "Lt.3 Koridor Utara 4",
+      "floor": 3,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": 30
+      }
+    },
+    {
+      "id": "F3_LN1",
+      "name": "Lt.3 PATT 1-2A",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 7.6,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F3_RN1",
+      "name": "Lt.3 PATT 1-3A",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 7.6,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F3_LN2",
+      "name": "Lt.3 PATT 1-2B",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 7.6,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F3_RN2",
+      "name": "Lt.3 PATT 1-3B",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 7.6,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F3_LN3",
+      "name": "Lt.3 PATT 1-2C",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 7.6,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F3_RN3",
+      "name": "Lt.3 PATT 1-3C",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 7.6,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F3_LN4",
+      "name": "Lt.3 PATT 1-2D",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 7.6,
+        "z": 30
+      }
+    },
+    {
+      "id": "F3_RN4",
+      "name": "Lt.3 PATT 1-3D",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 7.6,
+        "z": 30
+      }
+    },
+    {
+      "id": "F3_CS1",
+      "name": "Lt.3 Koridor Selatan 1",
+      "floor": 3,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": -8.4
+      }
+    },
+    {
+      "id": "F3_CS2",
+      "name": "Lt.3 Koridor Selatan 2",
+      "floor": 3,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F3_CS3",
+      "name": "Lt.3 Koridor Selatan 3",
+      "floor": 3,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F3_CS4",
+      "name": "Lt.3 Koridor Selatan 4",
+      "floor": 3,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": -30.2
+      }
+    },
+    {
+      "id": "F3_LS1",
+      "name": "Lt.3 Ruang Seminar A",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 7.6,
+        "z": -8.4
+      }
+    },
+    {
+      "id": "F3_LS2",
+      "name": "Lt.3 Lab Cloud",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 7.6,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F3_LS3",
+      "name": "Lt.3 Lab Robotik",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 7.6,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F3_LS4",
+      "name": "Lt.3 Ruang Seminar B",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 7.6,
+        "z": -30.2
+      }
+    },
+    {
+      "id": "F3_RS1",
+      "name": "Lt.3 Lab Komputasi",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 7.6,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F3_RS2",
+      "name": "Lt.3 Lab Jaringan",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 7.6,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F3_RS3",
+      "name": "Lt.3 Lab IoT",
+      "floor": 3,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 7.6,
+        "z": -30.2
+      }
+    }
+  ],
+  "edges": [
+    {
+      "fromId": "F1_LOBBY",
+      "toId": "F1_STAIR",
+      "weight": 7.9,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_LOBBY",
+      "toId": "F1_WC_N",
+      "weight": 6.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_LOBBY",
+      "toId": "F1_WC_S",
+      "weight": 6.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_LOBBY",
+      "toId": "F1_CN1",
+      "weight": 8.6,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CN1",
+      "toId": "F1_CN2",
+      "weight": 7.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CN2",
+      "toId": "F1_CN3",
+      "weight": 7.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CN3",
+      "toId": "F1_CN4",
+      "weight": 7.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CN1",
+      "toId": "F1_LN1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CN1",
+      "toId": "F1_RN1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CN2",
+      "toId": "F1_LN2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CN2",
+      "toId": "F1_RN2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CN3",
+      "toId": "F1_LN3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CN3",
+      "toId": "F1_RN3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CN4",
+      "toId": "F1_LN4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CN4",
+      "toId": "F1_RN4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_LOBBY",
+      "toId": "F1_CS1",
+      "weight": 8.4,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CS1",
+      "toId": "F1_CS2",
+      "weight": 7.5,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CS2",
+      "toId": "F1_CS3",
+      "weight": 7,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CS3",
+      "toId": "F1_CS4",
+      "weight": 7.3,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CS1",
+      "toId": "F1_LS1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CS2",
+      "toId": "F1_LS2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CS3",
+      "toId": "F1_LS3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CS4",
+      "toId": "F1_LS4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CS2",
+      "toId": "F1_RS1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CS3",
+      "toId": "F1_RS2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_CS4",
+      "toId": "F1_RS3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_LOBBY",
+      "toId": "F2_STAIR",
+      "weight": 7.9,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_LOBBY",
+      "toId": "F2_WC_N",
+      "weight": 6.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_LOBBY",
+      "toId": "F2_WC_S",
+      "weight": 6.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_LOBBY",
+      "toId": "F2_CN1",
+      "weight": 8.6,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CN1",
+      "toId": "F2_CN2",
+      "weight": 7.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CN2",
+      "toId": "F2_CN3",
+      "weight": 7.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CN3",
+      "toId": "F2_CN4",
+      "weight": 7.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CN1",
+      "toId": "F2_LN1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CN1",
+      "toId": "F2_RN1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CN2",
+      "toId": "F2_LN2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CN2",
+      "toId": "F2_RN2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CN3",
+      "toId": "F2_LN3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CN3",
+      "toId": "F2_RN3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CN4",
+      "toId": "F2_LN4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CN4",
+      "toId": "F2_RN4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_LOBBY",
+      "toId": "F2_CS1",
+      "weight": 8.4,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CS1",
+      "toId": "F2_CS2",
+      "weight": 7.5,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CS2",
+      "toId": "F2_CS3",
+      "weight": 7,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CS3",
+      "toId": "F2_CS4",
+      "weight": 7.3,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CS1",
+      "toId": "F2_LS1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CS2",
+      "toId": "F2_LS2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CS3",
+      "toId": "F2_LS3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CS4",
+      "toId": "F2_LS4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CS2",
+      "toId": "F2_RS1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CS3",
+      "toId": "F2_RS2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_CS4",
+      "toId": "F2_RS3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_LOBBY",
+      "toId": "F3_STAIR",
+      "weight": 7.9,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_LOBBY",
+      "toId": "F3_WC_N",
+      "weight": 6.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_LOBBY",
+      "toId": "F3_WC_S",
+      "weight": 6.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_LOBBY",
+      "toId": "F3_CN1",
+      "weight": 8.6,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CN1",
+      "toId": "F3_CN2",
+      "weight": 7.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CN2",
+      "toId": "F3_CN3",
+      "weight": 7.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CN3",
+      "toId": "F3_CN4",
+      "weight": 7.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CN1",
+      "toId": "F3_LN1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CN1",
+      "toId": "F3_RN1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CN2",
+      "toId": "F3_LN2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CN2",
+      "toId": "F3_RN2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CN3",
+      "toId": "F3_LN3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CN3",
+      "toId": "F3_RN3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CN4",
+      "toId": "F3_LN4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CN4",
+      "toId": "F3_RN4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_LOBBY",
+      "toId": "F3_CS1",
+      "weight": 8.4,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CS1",
+      "toId": "F3_CS2",
+      "weight": 7.5,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CS2",
+      "toId": "F3_CS3",
+      "weight": 7,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CS3",
+      "toId": "F3_CS4",
+      "weight": 7.3,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CS1",
+      "toId": "F3_LS1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CS2",
+      "toId": "F3_LS2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CS3",
+      "toId": "F3_LS3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CS4",
+      "toId": "F3_LS4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CS2",
+      "toId": "F3_RS1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CS3",
+      "toId": "F3_RS2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_CS4",
+      "toId": "F3_RS3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F1_STAIR",
+      "toId": "F2_STAIR",
+      "weight": 3.8,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F2_STAIR",
+      "toId": "F3_STAIR",
+      "weight": 3.8,
+      "bidirectional": true
+    }
+  ]
+}
