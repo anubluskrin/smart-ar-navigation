@@ -173,7 +173,7 @@ public class GuidanceController : MonoBehaviour
         {
             routeTimer = 0.4f;
             Vector3 localUser = root.InverseTransformPoint(new Vector3(camWorld.x, userFloorY, camWorld.z));
-            int estFloor = Mathf.Clamp(Mathf.RoundToInt(localUser.y / Mathf.Max(1f, graph.floorHeight)) + 1, 1, 3);
+            int estFloor = Mathf.Clamp(Mathf.RoundToInt(localUser.y / Mathf.Max(1f, graph.floorHeight)) + 1, 1, 4);
             var startNode = RouteService.FindNearestNode(graph, localUser, estFloor);
             if (startNode != null)
             {

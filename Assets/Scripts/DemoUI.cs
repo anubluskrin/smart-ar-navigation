@@ -236,7 +236,7 @@ public class DemoUI : MonoBehaviour
 
         int estFloor = 1;
         if (Camera.main != null && baseFloorSet)
-            estFloor = Mathf.Clamp(FloorIndexOf(Camera.main.transform.position.y - EyeHeight), 1, 3);
+            estFloor = Mathf.Clamp(FloorIndexOf(Camera.main.transform.position.y - EyeHeight), 1, 4);
 
         if (!rm.IsGraphLoaded)
         {
@@ -271,8 +271,10 @@ public class DemoUI : MonoBehaviour
         foreach (var room in rooms)
         {
             var r = room;
-            int fl = !string.IsNullOrEmpty(r.NodeId) ? r.Floor : FloorIndexOf(r.Position.y);
-            var btn = MakeButton(listContent, "→  " + r.Name + "   •   Lt " + fl, new Color(0.11f, 0.36f, 0.52f, 1f), () => StartGuidance(r));
+            string flLabel = !string.IsNullOrEmpty(r.NodeId)
+                ? (r.Floor == 1 ? "GF" : "Patt " + (r.Floor - 1))
+                : "Lt " + FloorIndexOf(r.Position.y);
+            var btn = MakeButton(listContent, "→  " + r.Name + "   •   " + flLabel, new Color(0.11f, 0.36f, 0.52f, 1f), () => StartGuidance(r));
             btn.gameObject.AddComponent<LayoutElement>().preferredHeight = 112;
         }
     }

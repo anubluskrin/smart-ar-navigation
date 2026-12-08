@@ -144,7 +144,7 @@ Langkah rinci beserta pemecahan masalah ada di [Panduan MVP Demo Kos](Docs/Pandu
 
 1. Arahkan kamera ke lantai dan gerakkan ponsel perlahan sampai lantai terdeteksi.
 2. **Mode manual (demo kos):** tekan **+ Tambah**, ketuk lantai di depan pintu ruangan, lalu beri nama.
-3. **Mode Gedung Pattimura (Lantai 1–3):** berdiri di lobi tengah menghadap koridor, tekan **Pattimura** untuk memuat 81 node graf (`pattimura_graph.json`), lalu tekan **Kalibrasi** kapan saja di lobi lantai terkait untuk menyelaraskan posisi.
+3. **Mode Gedung Pattimura (GF, Lt. 1–3):** berdiri di lobi tengah menghadap koridor, tekan **Pattimura** untuk memuat 108 node graf (`pattimura_graph.json`), lalu tekan **Kalibrasi** kapan saja di lobi lantai terkait untuk menyelaraskan posisi.
 4. Tekan **Navigasi**, pilih ruangan tujuan, lalu ikuti panah chevron di lantai (melewati lorong dan tangga bila beda lantai).
 5. Saat tiba di lantai dan titik tujuan, panah berhenti dan penanda tujuan muncul bersama tulisan **TIBA!**.
 
@@ -178,7 +178,7 @@ Struktur folder skrip yang direncanakan dijelaskan di [dokumentasi utama, bagian
 - [x] Scene `KosDemo` dan konfigurasi scene build
 - [x] APK Android berhasil dibangun (`Build/SmartARNavigation-KosMVP.apk`)
 - [x] Uji perangkat fisik ARCore (demo kos lintas lantai)
-- [x] **Graf dan titik belok (Dijkstra):** `BuildingGraphData`, `RouteService`, dan pemetaan awal Gedung Pattimura Lantai 1–3 (`pattimura_graph.json`)
+- [x] **Graf dan titik belok (Dijkstra):** `BuildingGraphData`, `RouteService`, dan pemetaan awal Gedung Pattimura 4 tingkat — GF, Lt. 1–3 (`pattimura_graph.json`)
 - [ ] Penyimpanan data permanen dan gambar acuan (`ARTrackedImageManager` anti-drift di tangga)
 - [ ] Survei kampus lanjutan dan pengumpulan data outdoor
 - [ ] Navigasi outdoor (Geospatial)

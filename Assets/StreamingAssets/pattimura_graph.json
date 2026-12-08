@@ -1,10 +1,10 @@
 {
-  "buildingName": "Gedung Pattimura (Lantai 1-3)",
+  "buildingName": "Gedung Pattimura (GF, Lt. 1-3)",
   "floorHeight": 3.8,
   "nodes": [
     {
       "id": "F1_LOBBY",
-      "name": "Lt.1 Lobi Tengah",
+      "name": "GF Lobi Tengah",
       "floor": 1,
       "type": "CORRIDOR",
       "position": {
@@ -15,7 +15,7 @@
     },
     {
       "id": "F1_STAIR",
-      "name": "Lt.1 Tangga",
+      "name": "GF Tangga",
       "floor": 1,
       "type": "STAIR",
       "position": {
@@ -26,7 +26,7 @@
     },
     {
       "id": "F1_WC_N",
-      "name": "Lt.1 WC Utara",
+      "name": "GF WC Utara",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -37,7 +37,7 @@
     },
     {
       "id": "F1_WC_S",
-      "name": "Lt.1 WC Selatan",
+      "name": "GF WC Selatan",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -48,7 +48,7 @@
     },
     {
       "id": "F1_CN1",
-      "name": "Lt.1 Koridor Utara 1",
+      "name": "GF Koridor Utara 1",
       "floor": 1,
       "type": "CORRIDOR",
       "position": {
@@ -59,7 +59,7 @@
     },
     {
       "id": "F1_CN2",
-      "name": "Lt.1 Koridor Utara 2",
+      "name": "GF Koridor Utara 2",
       "floor": 1,
       "type": "CORRIDOR",
       "position": {
@@ -70,7 +70,7 @@
     },
     {
       "id": "F1_CN3",
-      "name": "Lt.1 Koridor Utara 3",
+      "name": "GF Koridor Utara 3",
       "floor": 1,
       "type": "CORRIDOR",
       "position": {
@@ -81,7 +81,7 @@
     },
     {
       "id": "F1_CN4",
-      "name": "Lt.1 Koridor Utara 4",
+      "name": "GF Koridor Utara 4",
       "floor": 1,
       "type": "CORRIDOR",
       "position": {
@@ -92,7 +92,7 @@
     },
     {
       "id": "F1_LN1",
-      "name": "Lt.1 PATT 1-2A",
+      "name": "GF PATT 1-2A",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -103,7 +103,7 @@
     },
     {
       "id": "F1_RN1",
-      "name": "Lt.1 PATT 1-3A",
+      "name": "GF PATT 1-3A",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -114,7 +114,7 @@
     },
     {
       "id": "F1_LN2",
-      "name": "Lt.1 PATT 1-2B",
+      "name": "GF PATT 1-2B",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -125,7 +125,7 @@
     },
     {
       "id": "F1_RN2",
-      "name": "Lt.1 PATT 1-3B",
+      "name": "GF PATT 1-3B",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -136,7 +136,7 @@
     },
     {
       "id": "F1_LN3",
-      "name": "Lt.1 PATT 1-2C",
+      "name": "GF PATT 1-2C",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -147,7 +147,7 @@
     },
     {
       "id": "F1_RN3",
-      "name": "Lt.1 PATT 1-3C",
+      "name": "GF PATT 1-3C",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -158,7 +158,7 @@
     },
     {
       "id": "F1_LN4",
-      "name": "Lt.1 PATT 1-2D",
+      "name": "GF PATT 1-2D",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -169,7 +169,7 @@
     },
     {
       "id": "F1_RN4",
-      "name": "Lt.1 PATT 1-3D",
+      "name": "GF PATT 1-3D",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -180,7 +180,7 @@
     },
     {
       "id": "F1_CS1",
-      "name": "Lt.1 Koridor Selatan 1",
+      "name": "GF Koridor Selatan 1",
       "floor": 1,
       "type": "CORRIDOR",
       "position": {
@@ -191,7 +191,7 @@
     },
     {
       "id": "F1_CS2",
-      "name": "Lt.1 Koridor Selatan 2",
+      "name": "GF Koridor Selatan 2",
       "floor": 1,
       "type": "CORRIDOR",
       "position": {
@@ -202,7 +202,7 @@
     },
     {
       "id": "F1_CS3",
-      "name": "Lt.1 Koridor Selatan 3",
+      "name": "GF Koridor Selatan 3",
       "floor": 1,
       "type": "CORRIDOR",
       "position": {
@@ -213,7 +213,7 @@
     },
     {
       "id": "F1_CS4",
-      "name": "Lt.1 Koridor Selatan 4",
+      "name": "GF Koridor Selatan 4",
       "floor": 1,
       "type": "CORRIDOR",
       "position": {
@@ -224,7 +224,7 @@
     },
     {
       "id": "F1_LS1",
-      "name": "Lt.1 Ruang Seminar A",
+      "name": "GF Ruang Seminar A",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -235,7 +235,7 @@
     },
     {
       "id": "F1_LS2",
-      "name": "Lt.1 Lab Cloud",
+      "name": "GF Lab Cloud",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -246,7 +246,7 @@
     },
     {
       "id": "F1_LS3",
-      "name": "Lt.1 Lab Robotik",
+      "name": "GF Lab Robotik",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -257,7 +257,7 @@
     },
     {
       "id": "F1_LS4",
-      "name": "Lt.1 Ruang Seminar B",
+      "name": "GF Ruang Seminar B",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -268,7 +268,7 @@
     },
     {
       "id": "F1_RS1",
-      "name": "Lt.1 Lab Komputasi",
+      "name": "GF Lab Komputasi",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -279,7 +279,7 @@
     },
     {
       "id": "F1_RS2",
-      "name": "Lt.1 Lab Jaringan",
+      "name": "GF Lab Jaringan",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -290,7 +290,7 @@
     },
     {
       "id": "F1_RS3",
-      "name": "Lt.1 Lab IoT",
+      "name": "GF Lab IoT",
       "floor": 1,
       "type": "ROOM",
       "position": {
@@ -598,7 +598,7 @@
     },
     {
       "id": "F3_LOBBY",
-      "name": "Lt.3 Lobi Tengah",
+      "name": "Patt 2 Lobi Tengah",
       "floor": 3,
       "type": "CORRIDOR",
       "position": {
@@ -609,7 +609,7 @@
     },
     {
       "id": "F3_STAIR",
-      "name": "Lt.3 Tangga",
+      "name": "Patt 2 Tangga",
       "floor": 3,
       "type": "STAIR",
       "position": {
@@ -620,7 +620,7 @@
     },
     {
       "id": "F3_WC_N",
-      "name": "Lt.3 WC Utara",
+      "name": "Patt 2 WC Utara",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -631,7 +631,7 @@
     },
     {
       "id": "F3_WC_S",
-      "name": "Lt.3 WC Selatan",
+      "name": "Patt 2 WC Selatan",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -642,7 +642,7 @@
     },
     {
       "id": "F3_CN1",
-      "name": "Lt.3 Koridor Utara 1",
+      "name": "Patt 2 Koridor Utara 1",
       "floor": 3,
       "type": "CORRIDOR",
       "position": {
@@ -653,7 +653,7 @@
     },
     {
       "id": "F3_CN2",
-      "name": "Lt.3 Koridor Utara 2",
+      "name": "Patt 2 Koridor Utara 2",
       "floor": 3,
       "type": "CORRIDOR",
       "position": {
@@ -664,7 +664,7 @@
     },
     {
       "id": "F3_CN3",
-      "name": "Lt.3 Koridor Utara 3",
+      "name": "Patt 2 Koridor Utara 3",
       "floor": 3,
       "type": "CORRIDOR",
       "position": {
@@ -675,7 +675,7 @@
     },
     {
       "id": "F3_CN4",
-      "name": "Lt.3 Koridor Utara 4",
+      "name": "Patt 2 Koridor Utara 4",
       "floor": 3,
       "type": "CORRIDOR",
       "position": {
@@ -686,7 +686,7 @@
     },
     {
       "id": "F3_LN1",
-      "name": "Lt.3 PATT 1-2A",
+      "name": "Patt 2 PATT 1-2A",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -697,7 +697,7 @@
     },
     {
       "id": "F3_RN1",
-      "name": "Lt.3 PATT 1-3A",
+      "name": "Patt 2 PATT 1-3A",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -708,7 +708,7 @@
     },
     {
       "id": "F3_LN2",
-      "name": "Lt.3 PATT 1-2B",
+      "name": "Patt 2 PATT 1-2B",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -719,7 +719,7 @@
     },
     {
       "id": "F3_RN2",
-      "name": "Lt.3 PATT 1-3B",
+      "name": "Patt 2 PATT 1-3B",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -730,7 +730,7 @@
     },
     {
       "id": "F3_LN3",
-      "name": "Lt.3 PATT 1-2C",
+      "name": "Patt 2 PATT 1-2C",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -741,7 +741,7 @@
     },
     {
       "id": "F3_RN3",
-      "name": "Lt.3 PATT 1-3C",
+      "name": "Patt 2 PATT 1-3C",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -752,7 +752,7 @@
     },
     {
       "id": "F3_LN4",
-      "name": "Lt.3 PATT 1-2D",
+      "name": "Patt 2 PATT 1-2D",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -763,7 +763,7 @@
     },
     {
       "id": "F3_RN4",
-      "name": "Lt.3 PATT 1-3D",
+      "name": "Patt 2 PATT 1-3D",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -774,7 +774,7 @@
     },
     {
       "id": "F3_CS1",
-      "name": "Lt.3 Koridor Selatan 1",
+      "name": "Patt 2 Koridor Selatan 1",
       "floor": 3,
       "type": "CORRIDOR",
       "position": {
@@ -785,7 +785,7 @@
     },
     {
       "id": "F3_CS2",
-      "name": "Lt.3 Koridor Selatan 2",
+      "name": "Patt 2 Koridor Selatan 2",
       "floor": 3,
       "type": "CORRIDOR",
       "position": {
@@ -796,7 +796,7 @@
     },
     {
       "id": "F3_CS3",
-      "name": "Lt.3 Koridor Selatan 3",
+      "name": "Patt 2 Koridor Selatan 3",
       "floor": 3,
       "type": "CORRIDOR",
       "position": {
@@ -807,7 +807,7 @@
     },
     {
       "id": "F3_CS4",
-      "name": "Lt.3 Koridor Selatan 4",
+      "name": "Patt 2 Koridor Selatan 4",
       "floor": 3,
       "type": "CORRIDOR",
       "position": {
@@ -818,7 +818,7 @@
     },
     {
       "id": "F3_LS1",
-      "name": "Lt.3 Ruang Seminar A",
+      "name": "Patt 2 Ruang Seminar A",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -829,7 +829,7 @@
     },
     {
       "id": "F3_LS2",
-      "name": "Lt.3 Lab Cloud",
+      "name": "Patt 2 Lab Cloud",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -840,7 +840,7 @@
     },
     {
       "id": "F3_LS3",
-      "name": "Lt.3 Lab Robotik",
+      "name": "Patt 2 Lab Robotik",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -851,7 +851,7 @@
     },
     {
       "id": "F3_LS4",
-      "name": "Lt.3 Ruang Seminar B",
+      "name": "Patt 2 Ruang Seminar B",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -862,7 +862,7 @@
     },
     {
       "id": "F3_RS1",
-      "name": "Lt.3 Lab Komputasi",
+      "name": "Patt 2 Lab Komputasi",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -873,7 +873,7 @@
     },
     {
       "id": "F3_RS2",
-      "name": "Lt.3 Lab Jaringan",
+      "name": "Patt 2 Lab Jaringan",
       "floor": 3,
       "type": "ROOM",
       "position": {
@@ -884,12 +884,309 @@
     },
     {
       "id": "F3_RS3",
-      "name": "Lt.3 Lab IoT",
+      "name": "Patt 2 Lab IoT",
       "floor": 3,
       "type": "ROOM",
       "position": {
         "x": 3.1,
         "y": 7.6,
+        "z": -30.2
+      }
+    },
+    {
+      "id": "F4_LOBBY",
+      "name": "Patt 3 Lobi Tengah",
+      "floor": 4,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": 0
+      }
+    },
+    {
+      "id": "F4_STAIR",
+      "name": "Patt 3 Tangga",
+      "floor": 4,
+      "type": "STAIR",
+      "position": {
+        "x": -7.9,
+        "y": 11.4,
+        "z": 0
+      }
+    },
+    {
+      "id": "F4_WC_N",
+      "name": "Patt 3 WC Utara",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": 6.2
+      }
+    },
+    {
+      "id": "F4_WC_S",
+      "name": "Patt 3 WC Selatan",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": -6.2
+      }
+    },
+    {
+      "id": "F4_CN1",
+      "name": "Patt 3 Koridor Utara 1",
+      "floor": 4,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F4_CN2",
+      "name": "Patt 3 Koridor Utara 2",
+      "floor": 4,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F4_CN3",
+      "name": "Patt 3 Koridor Utara 3",
+      "floor": 4,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F4_CN4",
+      "name": "Patt 3 Koridor Utara 4",
+      "floor": 4,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": 30
+      }
+    },
+    {
+      "id": "F4_LN1",
+      "name": "Patt 3 PATT 1-2A",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 11.4,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F4_RN1",
+      "name": "Patt 3 PATT 1-3A",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 11.4,
+        "z": 8.6
+      }
+    },
+    {
+      "id": "F4_LN2",
+      "name": "Patt 3 PATT 1-2B",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 11.4,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F4_RN2",
+      "name": "Patt 3 PATT 1-3B",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 11.4,
+        "z": 15.8
+      }
+    },
+    {
+      "id": "F4_LN3",
+      "name": "Patt 3 PATT 1-2C",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 11.4,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F4_RN3",
+      "name": "Patt 3 PATT 1-3C",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 11.4,
+        "z": 22.9
+      }
+    },
+    {
+      "id": "F4_LN4",
+      "name": "Patt 3 PATT 1-2D",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 11.4,
+        "z": 30
+      }
+    },
+    {
+      "id": "F4_RN4",
+      "name": "Patt 3 PATT 1-3D",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 11.4,
+        "z": 30
+      }
+    },
+    {
+      "id": "F4_CS1",
+      "name": "Patt 3 Koridor Selatan 1",
+      "floor": 4,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": -8.4
+      }
+    },
+    {
+      "id": "F4_CS2",
+      "name": "Patt 3 Koridor Selatan 2",
+      "floor": 4,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F4_CS3",
+      "name": "Patt 3 Koridor Selatan 3",
+      "floor": 4,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F4_CS4",
+      "name": "Patt 3 Koridor Selatan 4",
+      "floor": 4,
+      "type": "CORRIDOR",
+      "position": {
+        "x": 0,
+        "y": 11.4,
+        "z": -30.2
+      }
+    },
+    {
+      "id": "F4_LS1",
+      "name": "Patt 3 Ruang Seminar A",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 11.4,
+        "z": -8.4
+      }
+    },
+    {
+      "id": "F4_LS2",
+      "name": "Patt 3 Lab Cloud",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 11.4,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F4_LS3",
+      "name": "Patt 3 Lab Robotik",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 11.4,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F4_LS4",
+      "name": "Patt 3 Ruang Seminar B",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": -3.1,
+        "y": 11.4,
+        "z": -30.2
+      }
+    },
+    {
+      "id": "F4_RS1",
+      "name": "Patt 3 Lab Komputasi",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 11.4,
+        "z": -15.9
+      }
+    },
+    {
+      "id": "F4_RS2",
+      "name": "Patt 3 Lab Jaringan",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 11.4,
+        "z": -22.9
+      }
+    },
+    {
+      "id": "F4_RS3",
+      "name": "Patt 3 Lab IoT",
+      "floor": 4,
+      "type": "ROOM",
+      "position": {
+        "x": 3.1,
+        "y": 11.4,
         "z": -30.2
       }
     }
@@ -1364,6 +1661,162 @@
       "bidirectional": true
     },
     {
+      "fromId": "F4_LOBBY",
+      "toId": "F4_STAIR",
+      "weight": 7.9,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_LOBBY",
+      "toId": "F4_WC_N",
+      "weight": 6.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_LOBBY",
+      "toId": "F4_WC_S",
+      "weight": 6.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_LOBBY",
+      "toId": "F4_CN1",
+      "weight": 8.6,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CN1",
+      "toId": "F4_CN2",
+      "weight": 7.2,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CN2",
+      "toId": "F4_CN3",
+      "weight": 7.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CN3",
+      "toId": "F4_CN4",
+      "weight": 7.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CN1",
+      "toId": "F4_LN1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CN1",
+      "toId": "F4_RN1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CN2",
+      "toId": "F4_LN2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CN2",
+      "toId": "F4_RN2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CN3",
+      "toId": "F4_LN3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CN3",
+      "toId": "F4_RN3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CN4",
+      "toId": "F4_LN4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CN4",
+      "toId": "F4_RN4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_LOBBY",
+      "toId": "F4_CS1",
+      "weight": 8.4,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CS1",
+      "toId": "F4_CS2",
+      "weight": 7.5,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CS2",
+      "toId": "F4_CS3",
+      "weight": 7,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CS3",
+      "toId": "F4_CS4",
+      "weight": 7.3,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CS1",
+      "toId": "F4_LS1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CS2",
+      "toId": "F4_LS2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CS3",
+      "toId": "F4_LS3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CS4",
+      "toId": "F4_LS4",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CS2",
+      "toId": "F4_RS1",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CS3",
+      "toId": "F4_RS2",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F4_CS4",
+      "toId": "F4_RS3",
+      "weight": 3.1,
+      "bidirectional": true
+    },
+    {
       "fromId": "F1_STAIR",
       "toId": "F2_STAIR",
       "weight": 3.8,
@@ -1372,6 +1825,12 @@
     {
       "fromId": "F2_STAIR",
       "toId": "F3_STAIR",
+      "weight": 3.8,
+      "bidirectional": true
+    },
+    {
+      "fromId": "F3_STAIR",
+      "toId": "F4_STAIR",
       "weight": 3.8,
       "bidirectional": true
     }
