@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 #if UNITY_EDITOR
@@ -26,31 +27,54 @@ public class CampusGraphGizmos : MonoBehaviour
     };
     const float LobbyXMin = -8.98f, LobbyXMax = 3.72f, LobbyZMin = -3.87f, LobbyZMax = 8.93f;
 
-    CampusData data;
-    Dictionary<string, NodeData> nodeById;
-    Dictionary<string, string> nameByNode;
-    int cachedHash;
+    // Data sementara (cache); tidak boleh ikut tersimpan oleh Unity.
+    [NonSerialized] CampusData data;
+    [NonSerialized] Dictionary<string, NodeData> nodeById;
+    [NonSerialized] Dictionary<string, string> nameByNode;
+    [NonSerialized] int cachedHash;
 
     static readonly Color Floor1Color = new Color(0.1f, 0.85f, 0.95f);   // cyan
     static readonly Color Floor2Color = new Color(1f, 0.65f, 0.1f);      // oranye
 
     void EnsureLoaded()
     {
-        if (graphJson == null) { data = null; return; }
-        int h = graphJson.text.GetHashCode();
-        if (data != null && h == cachedHash) return;
-        cachedHash = h;
-
-        data = JsonUtility.FromJson<CampusData>(graphJson.text);
-        nodeById = new Dictionary<string, NodeData>();
-        foreach (var n in data.nodes) nodeById[n.id] = n;
-
-        nameByNode = new Dictionary<string, string>();
-        foreach (var l in data.locations)
+        if (graphJson == null)
         {
-            nameByNode[l.nodeId] = l.name;
-            foreach (var a in l.altNodeIds) nameByNode[a] = l.name + " (pintu lain)";
+            data = null; nodeById = null; nameByNode = null;
+            return;
         }
+
+        int h = graphJson.text.GetHashCode();
+        if (data != null && nodeById != null && nameByNode != null && h == cachedHash) return;
+
+        var parsed = JsonUtility.FromJson<CampusData>(graphJson.text);
+        if (parsed == null || parsed.nodes == null)
+        {
+            data = null; nodeById = null; nameByNode = null;
+            return;
+        }
+
+        var byId = new Dictionary<string, NodeData>();
+        foreach (var n in parsed.nodes)
+            if (n != null) byId[n.id] = n;
+
+        var byName = new Dictionary<string, string>();
+        if (parsed.locations != null)
+        {
+            foreach (var l in parsed.locations)
+            {
+                if (l == null) continue;
+                byName[l.nodeId] = l.name;
+                if (l.altNodeIds != null)
+                    foreach (var a in l.altNodeIds) byName[a] = l.name + " (pintu lain)";
+            }
+        }
+
+        // semuanya baru dipasang setelah lengkap
+        nodeById = byId;
+        nameByNode = byName;
+        data = parsed;
+        cachedHash = h;
     }
 
     bool Visible(int floor) => (floor == 1 && showFloor1) || (floor == 2 && showFloor2);
@@ -62,13 +86,14 @@ public class CampusGraphGizmos : MonoBehaviour
     void OnDrawGizmos()
     {
         EnsureLoaded();
-        if (data == null) return;
+        if (data == null || nodeById == null || data.edges == null) return;
 
         if (showLobbyOutline) DrawLobby();
 
         // jalur
         foreach (var e in data.edges)
         {
+            if (e == null) continue;
             if (!nodeById.TryGetValue(e.fromId, out var a) || !nodeById.TryGetValue(e.toId, out var b)) continue;
             if (!Visible(a.floor) || !Visible(b.floor)) continue;
 
@@ -80,7 +105,7 @@ public class CampusGraphGizmos : MonoBehaviour
         // titik
         foreach (var n in data.nodes)
         {
-            if (Visible(n.floor)) DrawNode(n);
+            if (n != null && Visible(n.floor)) DrawNode(n);
         }
     }
 
@@ -124,7 +149,7 @@ public class CampusGraphGizmos : MonoBehaviour
 #if UNITY_EDITOR
         if (showLabels && (n.type == "ROOM" || n.type == "STAIRS" || n.type == "LIFT" || n.type == "ENTRANCE"))
         {
-            string text = nameByNode.TryGetValue(n.id, out var nm) ? nm : n.id;
+            string text = (nameByNode != null && nameByNode.TryGetValue(n.id, out var nm)) ? nm : n.id;
             var style = new GUIStyle(EditorStyles.label) { fontSize = 11 };
             style.normal.textColor = fc;
             Handles.Label(p + Vector3.up * 0.6f, text, style);
