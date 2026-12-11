@@ -60,8 +60,8 @@ public class PattNavUI : MonoBehaviour
     void Awake()
     {
         font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        if (aligner == null) aligner = FindFirstObjectByType<BuildingAligner>();
-        if (guide == null) guide = FindFirstObjectByType<RouteGuide>();
+        if (aligner == null) aligner = FindAnyObjectByType<BuildingAligner>();
+        if (guide == null) guide = FindAnyObjectByType<RouteGuide>();
 
         if (graphJson != null) data = JsonUtility.FromJson<CampusData>(graphJson.text);
         if (data == null || data.locations == null)
@@ -140,7 +140,7 @@ public class PattNavUI : MonoBehaviour
         string startId = NearestNode();
         if (startId == null) { Flash("Posisimu di luar jangkauan graf. Kalibrasi ulang."); CloseAll(); return; }
 
-        bool ok = guide.StartRoute(startId, loc.name, accessibleOnly);
+        bool ok = guide.StartRoute(startId, loc.id, accessibleOnly);
         Flash(ok ? "Menuju " + loc.name : guide.Status);
         CloseAll();
     }
@@ -210,7 +210,7 @@ public class PattNavUI : MonoBehaviour
 
     void EnsureEventSystem()
     {
-        var existing = FindFirstObjectByType<EventSystem>();
+        var existing = FindAnyObjectByType<EventSystem>();
         if (existing != null)
         {
             if (existing.GetComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>() != null ||

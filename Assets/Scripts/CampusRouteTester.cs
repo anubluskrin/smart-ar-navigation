@@ -98,6 +98,7 @@ public class CampusRouteTester : MonoBehaviour
 
     void OnDrawGizmos()
     {
+        if (!isActiveAndEnabled) return; 
         if (graphJson == null) return;
         if (dirty) Compute();
 

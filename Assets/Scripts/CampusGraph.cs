@@ -49,6 +49,8 @@ public class CampusGraph
     {
         if (string.IsNullOrWhiteSpace(text)) return null;
         foreach (var l in Data.locations)
+            if (l.id == text) return l;
+        foreach (var l in Data.locations)
             if (string.Equals(l.name, text, StringComparison.OrdinalIgnoreCase)) return l;
         foreach (var l in Data.locations)
             if (l.name.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0) return l;

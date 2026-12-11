@@ -552,7 +552,6 @@ GameObject:
   - component: {fileID: 2068444613}
   - component: {fileID: 2068444612}
   - component: {fileID: 2068444615}
-  - component: {fileID: 2068444614}
   - component: {fileID: 2068444616}
   - component: {fileID: 2068444617}
   m_Layer: 0
@@ -590,23 +589,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2068444614
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2068444611}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd2f20b58a4a0564387d33d0b3b3b8da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CampusRouteTester
-  graphJson: {fileID: 4900000, guid: 95e3d41956fc83143a7d20acc877eacb, type: 3}
-  start: Kantor jurusan
-  destination: lab Batu bara
-  accessibleOnly: 0
-  walkSpeed: 1.2
 --- !u!114 &2068444615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -620,9 +602,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CampusGraphGizmos
   graphJson: {fileID: 4900000, guid: 95e3d41956fc83143a7d20acc877eacb, type: 3}
-  showFloor1: 1
-  showFloor2: 1
+  onlyFloor: 0
   showLabels: 1
+  labelsOnlyWhenOneFloor: 1
   showLobbyOutline: 1
   nodeSize: 0.35
 --- !u!114 &2068444616

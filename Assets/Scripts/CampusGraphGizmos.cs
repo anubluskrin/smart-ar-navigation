@@ -11,9 +11,11 @@ public class CampusGraphGizmos : MonoBehaviour
     [SerializeField] TextAsset graphJson;
 
     [Header("Tampilkan")]
-    [SerializeField] bool showFloor1 = true;
-    [SerializeField] bool showFloor2 = true;
+    [Tooltip("0 = semua lantai; 1, 2, 3, ... = hanya lantai itu")]
+    [SerializeField, Range(0, 8)] int onlyFloor = 0;
     [SerializeField] bool showLabels = true;
+    [Tooltip("Label hanya muncul bila satu lantai dipilih (agar tidak penuh)")]
+    [SerializeField] bool labelsOnlyWhenOneFloor = true;
     [SerializeField] bool showLobbyOutline = true;
 
     [Header("Ukuran")]
@@ -27,36 +29,47 @@ public class CampusGraphGizmos : MonoBehaviour
     };
     const float LobbyXMin = -8.98f, LobbyXMax = 3.72f, LobbyZMin = -3.87f, LobbyZMax = 8.93f;
 
+    static readonly Color[] FloorColors =
+    {
+        new Color(0.10f, 0.85f, 0.95f),  // lantai 1: cyan
+        new Color(1.00f, 0.65f, 0.10f),  // lantai 2: oranye
+        new Color(0.40f, 0.90f, 0.30f),  // lantai 3: hijau
+        new Color(1.00f, 0.40f, 0.70f),  // lantai 4: merah muda
+    };
+
     // Data sementara (cache); tidak boleh ikut tersimpan oleh Unity.
     [NonSerialized] CampusData data;
     [NonSerialized] Dictionary<string, NodeData> nodeById;
     [NonSerialized] Dictionary<string, string> nameByNode;
+    [NonSerialized] SortedDictionary<int, float> floorY;
     [NonSerialized] int cachedHash;
-
-    static readonly Color Floor1Color = new Color(0.1f, 0.85f, 0.95f);   // cyan
-    static readonly Color Floor2Color = new Color(1f, 0.65f, 0.1f);      // oranye
 
     void EnsureLoaded()
     {
         if (graphJson == null)
         {
-            data = null; nodeById = null; nameByNode = null;
+            data = null; nodeById = null; nameByNode = null; floorY = null;
             return;
         }
 
         int h = graphJson.text.GetHashCode();
-        if (data != null && nodeById != null && nameByNode != null && h == cachedHash) return;
+        if (data != null && nodeById != null && nameByNode != null && floorY != null && h == cachedHash) return;
 
         var parsed = JsonUtility.FromJson<CampusData>(graphJson.text);
         if (parsed == null || parsed.nodes == null)
         {
-            data = null; nodeById = null; nameByNode = null;
+            data = null; nodeById = null; nameByNode = null; floorY = null;
             return;
         }
 
         var byId = new Dictionary<string, NodeData>();
+        var fy = new SortedDictionary<int, float>();
         foreach (var n in parsed.nodes)
-            if (n != null) byId[n.id] = n;
+        {
+            if (n == null) continue;
+            byId[n.id] = n;
+            if (!fy.ContainsKey(n.floor)) fy[n.floor] = n.local.y;
+        }
 
         var byName = new Dictionary<string, string>();
         if (parsed.locations != null)
@@ -73,12 +86,19 @@ public class CampusGraphGizmos : MonoBehaviour
         // semuanya baru dipasang setelah lengkap
         nodeById = byId;
         nameByNode = byName;
+        floorY = fy;
         data = parsed;
         cachedHash = h;
     }
 
-    bool Visible(int floor) => (floor == 1 && showFloor1) || (floor == 2 && showFloor2);
-    static Color FloorColor(int floor) => floor == 1 ? Floor1Color : Floor2Color;
+    bool Visible(int floor) => onlyFloor == 0 || onlyFloor == floor;
+
+    static Color FloorColor(int floor)
+    {
+        int i = Mathf.Max(0, floor - 1) % FloorColors.Length;
+        return FloorColors[i];
+    }
+
     static Color Dim(Color c) => new Color(c.r * 0.6f, c.g * 0.6f, c.b * 0.6f, 1f);
     Vector3 P(NodeData n) => transform.TransformPoint(n.local);
     Vector3 L(float x, float y, float z) => transform.TransformPoint(new Vector3(x, y, z));
@@ -147,7 +167,8 @@ public class CampusGraphGizmos : MonoBehaviour
         }
 
 #if UNITY_EDITOR
-        if (showLabels && (n.type == "ROOM" || n.type == "STAIRS" || n.type == "LIFT" || n.type == "ENTRANCE"))
+        bool labelsAllowed = showLabels && (!labelsOnlyWhenOneFloor || onlyFloor != 0);
+        if (labelsAllowed && (n.type == "ROOM" || n.type == "STAIRS" || n.type == "LIFT" || n.type == "ENTRANCE"))
         {
             string text = (nameByNode != null && nameByNode.TryGetValue(n.id, out var nm)) ? nm : n.id;
             var style = new GUIStyle(EditorStyles.label) { fontSize = 11 };
@@ -159,10 +180,13 @@ public class CampusGraphGizmos : MonoBehaviour
 
     void DrawLobby()
     {
-        for (int fl = 1; fl <= 2; fl++)
+        if (floorY == null) return;
+
+        foreach (var kv in floorY)
         {
+            int fl = kv.Key;
             if (!Visible(fl)) continue;
-            float y = (fl - 1) * 3f;
+            float y = kv.Value;
 
             Gizmos.color = new Color(1f, 1f, 1f, 0.6f);
             Vector3 a = L(LobbyXMin, y, LobbyZMin), b = L(LobbyXMax, y, LobbyZMin);
