@@ -4,7 +4,7 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// UI navigasi gedung: kalibrasi di titik yang dikenal, pilih tujuan, mulai/hentikan panduan rute.
+// UI navigasi gedung: kalibrasi (pilih lantai + titik), pilih tujuan, mulai/hentikan panduan rute.
 public class PattNavUI : MonoBehaviour
 {
     [Header("Referensi")]
@@ -19,21 +19,21 @@ public class PattNavUI : MonoBehaviour
     struct Preset
     {
         public string label;
-        public string nodeId;
+        public string nodeSuffix;   // tanpa awalan lantai; awalan "L{lantai}_" ditambahkan saat kalibrasi
         public Vector3 facing;
-        public Preset(string label, string nodeId, Vector3 facing)
+        public Preset(string label, string nodeSuffix, Vector3 facing)
         {
-            this.label = label; this.nodeId = nodeId; this.facing = facing;
+            this.label = label; this.nodeSuffix = nodeSuffix; this.facing = facing;
         }
     }
 
     static readonly Preset[] Presets =
     {
-        new Preset("Timur 1: ujung lorong Lab Komputasi (public space), hadap lobi", "L1_T1_END", new Vector3(-1f, 0f, 0f)),
-        new Preset("Timur 2: ujung lorong Ruang Seminar (public space), hadap lobi", "L1_T2_END", new Vector3(-1f, 0f, 0f)),
-        new Preset("Barat 1: ujung lorong PATT 1-3 (parkiran), hadap lobi", "L1_B1_END", new Vector3(1f, 0f, 0f)),
-        new Preset("Barat 2: ujung lorong PATT 1-2 (parkiran), hadap lobi", "L1_B2_END", new Vector3(1f, 0f, 0f)),
-        new Preset("Lobi lantai 1: di tengah empat pilar, hadap dinding lift", "L1_LB_C", new Vector3(0f, 0f, 1f)),
+        new Preset("Lobi: tengah empat pilar, hadap dinding lift", "LB_C", new Vector3(0f, 0f, 1f)),
+        new Preset("Ujung sayap Timur 1 (lorong sisi lift), hadap lobi", "T1_END", new Vector3(-1f, 0f, 0f)),
+        new Preset("Ujung sayap Timur 2 (lorong sisi tangga utama), hadap lobi", "T2_END", new Vector3(-1f, 0f, 0f)),
+        new Preset("Ujung sayap Barat 1 (lorong sisi lift), hadap lobi", "B1_END", new Vector3(1f, 0f, 0f)),
+        new Preset("Ujung sayap Barat 2 (lorong sisi tangga utama), hadap lobi", "B2_END", new Vector3(1f, 0f, 0f)),
     };
 
     static readonly Color BgDark = new Color(0.06f, 0.09f, 0.13f, 0.88f);
@@ -45,17 +45,21 @@ public class PattNavUI : MonoBehaviour
     static readonly Color TextMuted = new Color(0.72f, 0.80f, 0.86f, 1f);
 
     CampusData data;
+    int maxFloor = 1;
+    int calibFloor = 1;          // lantai yang dipilih di panel kalibrasi
+    int calibratedFloor = 1;     // lantai saat kalibrasi terakhir yang berhasil
     bool calibrated;
     bool accessibleOnly;
     string flash;
     float flashUntil;
 
     Font font;
-    Text statusText, accessText;
+    Text statusText, accessText, floorInfoText;
     Button stopBtn;
     GameObject calibPanel, destPanel;
     InputField filterInput;
     RectTransform destContent;
+    readonly List<Image> floorButtons = new List<Image>();
 
     void Awake()
     {
@@ -64,12 +68,15 @@ public class PattNavUI : MonoBehaviour
         if (guide == null) guide = FindAnyObjectByType<RouteGuide>();
 
         if (graphJson != null) data = JsonUtility.FromJson<CampusData>(graphJson.text);
-        if (data == null || data.locations == null)
+        if (data == null || data.locations == null || data.nodes == null)
         {
             Debug.LogError("PattNavUI: data graf belum bisa dimuat (cek kolom Graph Json).", this);
             enabled = false;
             return;
         }
+
+        foreach (var n in data.nodes)
+            if (n != null && n.floor > maxFloor) maxFloor = n.floor;
 
         EnsureEventSystem();
         BuildUI();
@@ -84,8 +91,8 @@ public class PattNavUI : MonoBehaviour
         if (Time.time < flashUntil && !string.IsNullOrEmpty(flash)) s = flash;
         else if (active)
             s = guide.Status + (guide.OnRouteFloor && !guide.Arrived ? $"\nSisa {guide.RemainingMeters:0} m" : "");
-        else if (!calibrated) s = "Belum dikalibrasi.\nTekan Kalibrasi, berdiri di titik yang dikenal.";
-        else s = "Terkalibrasi.\nTekan Tujuan untuk memilih ruangan.";
+        else if (!calibrated) s = "Belum dikalibrasi.\nTekan Kalibrasi, pilih lantai tempatmu berdiri.";
+        else s = $"Terkalibrasi di lantai {calibratedFloor} (PATT {calibratedFloor - 1}).\nTekan Tujuan untuk memilih ruangan.";
         statusText.text = s;
     }
 
@@ -117,12 +124,27 @@ public class PattNavUI : MonoBehaviour
         OpenPanel(destPanel);
     }
 
+    void SetCalibFloor(int f)
+    {
+        calibFloor = Mathf.Clamp(f, 1, maxFloor);
+        for (int i = 0; i < floorButtons.Count; i++)
+            floorButtons[i].color = (i + 1 == calibFloor) ? AccentGreen : ListColor;
+        if (floorInfoText != null)
+            floorInfoText.text = $"Saya berdiri di lantai {calibFloor} (PATT {calibFloor - 1})";
+    }
+
     void Calibrate(Preset p)
     {
         if (aligner == null) { Flash("BuildingAligner belum terpasang."); CloseAll(); return; }
 
-        bool ok = aligner.Calibrate(Camera.main, p.nodeId, p.facing);
-        if (ok) { calibrated = true; Flash("Terkalibrasi di: " + p.label); }
+        string nodeId = $"L{calibFloor}_{p.nodeSuffix}";
+        bool ok = aligner.Calibrate(Camera.main, nodeId, p.facing);
+        if (ok)
+        {
+            calibrated = true;
+            calibratedFloor = calibFloor;
+            Flash($"Terkalibrasi di lantai {calibFloor}: {p.label}");
+        }
         else Flash("Kalibrasi gagal. Arahkan kamera mendatar lalu coba lagi.");
         CloseAll();
     }
@@ -264,17 +286,35 @@ public class PattNavUI : MonoBehaviour
 
         // panel kalibrasi
         var cal = MakePanel(root, "CalibPanel", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0),
-                            new Vector2(0, 220), new Vector2(-56, 1000), BgCard);
+                            new Vector2(0, 220), new Vector2(-56, 1330), BgCard);
         calibPanel = cal.gameObject;
         SetupGroup(cal.gameObject.AddComponent<VerticalLayoutGroup>(), 18, false);
-        var calInfo = MakeText(cal, "Berdiri di salah satu titik di bawah, hadap sesuai petunjuk, lalu tekan titik itu.",
-                               32, TextAnchor.MiddleLeft, TextMuted);
-        calInfo.gameObject.AddComponent<LayoutElement>().preferredHeight = 120;
+
+        var calInfo = MakeText(cal, "1) Pilih lantai tempatmu berdiri.\n2) Berdiri di titik di bawah, hadap sesuai petunjuk, lalu tekan titik itu.",
+                               30, TextAnchor.MiddleLeft, TextMuted);
+        calInfo.gameObject.AddComponent<LayoutElement>().preferredHeight = 130;
+
+        floorInfoText = MakeText(cal, "", 34, TextAnchor.MiddleLeft, Color.white);
+        floorInfoText.fontStyle = FontStyle.Bold;
+        floorInfoText.gameObject.AddComponent<LayoutElement>().preferredHeight = 60;
+
+        var floorRow = new GameObject("FloorRow", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+        floorRow.transform.SetParent(cal, false);
+        floorRow.GetComponent<LayoutElement>().preferredHeight = 100;
+        SetupGroup(floorRow.GetComponent<HorizontalLayoutGroup>(), 10);
+        for (int f = 1; f <= maxFloor; f++)
+        {
+            int floor = f;
+            var fb = MakeButton(floorRow.transform, $"Lt {floor}", ListColor, () => SetCalibFloor(floor), 34);
+            floorButtons.Add(fb.GetComponent<Image>());
+        }
+        SetCalibFloor(calibFloor);
+
         foreach (var p in Presets)
         {
             var preset = p;
             var b = MakeButton(cal, preset.label, ListColor, () => Calibrate(preset), 30);
-            b.gameObject.AddComponent<LayoutElement>().preferredHeight = 130;
+            b.gameObject.AddComponent<LayoutElement>().preferredHeight = 120;
         }
         var calClose = MakeButton(cal, "Tutup", AccentRed, CloseAll, 32);
         calClose.gameObject.AddComponent<LayoutElement>().preferredHeight = 100;
