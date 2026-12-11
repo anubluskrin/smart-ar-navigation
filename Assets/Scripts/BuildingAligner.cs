@@ -6,6 +6,7 @@ using UnityEngine;
 // pengguna berdiri di titik yang dikenal dan menghadap arah yang diketahui.
 public class BuildingAligner : MonoBehaviour
 {
+ public bool IsCalibrated { get; private set; }
     [SerializeField] TextAsset graphJson;
 
     [Header("Titik kalibrasi")]
@@ -68,6 +69,7 @@ public class BuildingAligner : MonoBehaviour
         Vector3 floorPoint = new Vector3(camPos.x, camPos.y - eyeHeight, camPos.z);
 
         transform.SetPositionAndRotation(floorPoint - q * p, q);
+        IsCalibrated = true;
         return true;
     }
 
@@ -84,5 +86,6 @@ public class BuildingAligner : MonoBehaviour
     void ResetPose()
     {
         transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+        IsCalibrated = false;
     }
 }
