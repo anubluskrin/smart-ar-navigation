@@ -119,6 +119,50 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &268480343
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 268480345}
+  - component: {fileID: 268480344}
+  m_Layer: 0
+  m_Name: FullMap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &268480344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 268480343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1bae9ca43cd9824ca7292f6905c293d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FullMapController
+--- !u!4 &268480345
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 268480343}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 9996.986, y: 0, z: 4.14406}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &331264285
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -386,7 +430,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f71d383e93bc574badaff3f5144888e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapGeometryBuilder
-  graphJson: {fileID: 0}
+  graphJson: {fileID: 4900000, guid: 95e3d41956fc83143a7d20acc877eacb, type: 3}
   mapOrigin: {x: 10000, y: 0, z: 0}
   visibleFloor: 1
   showLabels: 1
@@ -773,3 +817,4 @@ SceneRoots:
   - {fileID: 731848094}
   - {fileID: 717952853}
   - {fileID: 708802143}
+  - {fileID: 268480345}

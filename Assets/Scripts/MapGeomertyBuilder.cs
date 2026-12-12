@@ -36,6 +36,7 @@ public class MapGeometryBuilder : MonoBehaviour
 
     readonly Dictionary<int, GameObject> floorRoots = new Dictionary<int, GameObject>();
     readonly List<GameObject> labelRoots = new List<GameObject>();
+    readonly List<Transform> labelTransforms = new List<Transform>();
     Material meshMaterial;
     Font font;
     int lastFloor = -1;
@@ -65,6 +66,13 @@ public class MapGeometryBuilder : MonoBehaviour
         showLabels = on;
         lastLabels = on;
         foreach (var l in labelRoots) if (l != null) l.SetActive(on);
+    }
+
+    // Memutar semua label agar arah "atas" tulisan sejajar dengan arah atas layar denah.
+    public void SetLabelYaw(float yaw)
+    {
+        var q = Quaternion.Euler(90f, yaw, 0f);
+        foreach (var t in labelTransforms) if (t != null) t.localRotation = q;
     }
 
     // Titik di koordinat gedung -> titik di dunia denah.
@@ -237,7 +245,9 @@ public class MapGeometryBuilder : MonoBehaviour
         var go = new GameObject("Label");
         go.transform.SetParent(parent, false);
         go.transform.localPosition = localPos;
-        go.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);   // rebah di bidang X-Z, terbaca dari atas
+        go.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+        labelTransforms.Add(go.transform);
+          // rebah di bidang X-Z, terbaca dari atas
 
         var tm = go.AddComponent<TextMesh>();
         tm.font = font;

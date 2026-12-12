@@ -32,6 +32,10 @@ public class MinimapController : MonoBehaviour
     Text badge, hint;
     Font font;
     float lastYaw;
+    public bool Suspended { get; set; }
+    public bool ShowLabelsInMinimap => showLabelsInMinimap;
+    public GameObject UserMarker => marker;
+    public event System.Action Clicked;
 
     void Start()
     {
@@ -58,7 +62,7 @@ public class MinimapController : MonoBehaviour
 
     void LateUpdate()
     {
-        if (mapCam == null) return;
+        if (mapCam == null || Suspended) return;
 
         var user = Camera.main;
         bool ready = aligner.IsCalibrated && user != null;
@@ -175,7 +179,10 @@ public class MinimapController : MonoBehaviour
         var ringImg = ring.GetComponent<Image>();
         ringImg.sprite = circle;
         ringImg.color = new Color(0.30f, 0.88f, 0.96f, 0.95f);
-        ringImg.raycastTarget = false;
+        ringImg.raycastTarget = true;
+        var ringBtn = ring.AddComponent<Button>();
+        ringBtn.targetGraphic = ringImg;
+        ringBtn.onClick.AddListener(() => Clicked?.Invoke());
 
         // topeng lingkaran
         var maskGo = new GameObject("Mask", typeof(RectTransform), typeof(Image), typeof(Mask));
