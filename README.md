@@ -33,7 +33,8 @@ Pengerjaan dibagi dua tahap:
 | Tahap | Lokasi | Tujuan |
 |---|---|---|
 | **Tahap 1: MVP demo** | Kos (satu lantai) | Tambah ruangan, pilih tujuan, garis pemandu, penanda tiba |
-| **Tahap 2: Kampus** | Satu rute outdoor dan satu gedung | Geospatial (outdoor), marker checkpoint (indoor), transisi |
+| **Tahap 2: Gedung Pattimura** | Gedung 4 lantai | Kalibrasi dari Mapping Pattimura scale 1 : 200, pilih tujuan, garis pemandu, penanda tiba, Minimap |
+| **Tahap 3: Kampus** | Satu rute outdoor dan satu gedung | Geospatial (outdoor), marker checkpoint (indoor), transisi |
 
 ---
 
