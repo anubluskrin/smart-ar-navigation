@@ -230,7 +230,7 @@ public class PlacementController : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        raycastManager = FindFirstObjectByType<ARRaycastManager>();
+        raycastManager = FindAnyObjectByType<ARRaycastManager>();
     }
 
     void Update()
@@ -445,7 +445,7 @@ public class DemoUI : MonoBehaviour
     void Awake()
     {
         font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        planeManager = FindFirstObjectByType<ARPlaneManager>();
+        planeManager = FindAnyObjectByType<ARPlaneManager>();
         EnsureEventSystem();
         BuildUI();
     }
@@ -582,7 +582,7 @@ public class DemoUI : MonoBehaviour
 
     void EnsureEventSystem()
     {
-        if (FindFirstObjectByType<EventSystem>() != null) return;
+        if (FindAnyObjectByType<EventSystem>() != null) return;
         new GameObject("EventSystem",
             typeof(EventSystem),
             typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
@@ -852,7 +852,7 @@ Ubah di Inspector objek `Demo` lalu build ulang:
 | Gejala | Kemungkinan penyebab | Solusi |
 |---|---|---|
 | Error merah "The name ... does not exist" atau "Type ... not found" | Nama skrip tidak sama dengan nama class, atau skrip belum disimpan | Cek nama file sama persis dengan class (`RoomManager.cs`, dst.), simpan semua |
-| Error di `FindFirstObjectByType` | Versi Unity lama | Gunakan Unity 6000.3.x; atau ganti dengan `FindObjectOfType` |
+| Error di `FindAnyObjectByType` | Versi Unity lama | Gunakan Unity 6000.3.x; atau ganti dengan `FindObjectOfType` |
 | Error di `trackables.count` | Perbedaan versi AR Foundation | Pastikan AR Foundation 6.x terpasang (Package Manager) |
 | Error `ARPlane.alignment` | Versi AR Foundation berbeda | Hapus pengecekan `alignment`, lalu hanya terima `hit.trackable is ARPlane` |
 | Objek berwarna merah muda (pink) | Shader tidak cocok dengan URP | Pastikan material memakai `Universal Render Pipeline/Unlit` |
