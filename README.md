@@ -1,63 +1,122 @@
 # Smart AR Navigation Kampus
 
-Aplikasi Android berbasis **Augmented Reality (AR)** yang memandu pengguna menuju gedung atau ruangan tujuan lewat **garis pemandu (guiding line)** di lantai dan **penanda tujuan (destination marker)** yang tampil langsung di kamera, mirip *racing line* pada game balap dan penanda tujuan pada game bertema kota.
+Aplikasi Android berbasis **Augmented Reality (AR)** yang memandu pengguna menuju gedung atau ruangan tujuan lewat **panah pemandu di lantai** dan **penanda tujuan** yang tampil langsung di kamera, dilengkapi **minimap** dan **denah layar penuh** per lantai.
 
-> **Status:** dalam pengembangan. MVP demo (kos) sedang dikerjakan; tahap kampus (outdoor dan indoor) menyusul. Lihat [Status dan Roadmap](#status-dan-roadmap).
+> **Status:** dalam pengembangan. Demo kos (tahap 1) selesai. Navigasi indoor gedung **Pattimura 1 (4 lantai)** sudah berjalan, kalibrasinya masih manual. Navigasi outdoor belum dikerjakan. Lihat [Status dan Roadmap](#status-dan-roadmap).
 
 ---
 
 ## Daftar Isi
 
 - [Konsep Singkat](#konsep-singkat)
+- [Status Saat Ini](#status-saat-ini)
 - [Fitur](#fitur)
+- [Cara Kerja](#cara-kerja)
+- [Scene](#scene)
+- [Data Graf Gedung](#data-graf-gedung)
 - [Teknologi](#teknologi)
-- [Dokumentasi](#dokumentasi)
 - [Memulai](#memulai)
-- [Struktur Repositori](#struktur-repositori)
-- [Status dan Roadmap](#status-dan-roadmap)
+- [Membangun APK](#membangun-apk)
+- [Cara Memakai (scene PattNav)](#cara-memakai-scene-pattnav)
+- [Struktur Proyek](#struktur-proyek)
+- [Dokumentasi](#dokumentasi)
 - [Pengujian](#pengujian)
-- [Kontribusi dan Alur Git](#kontribusi-dan-alur-git)
-- [Batasan](#batasan)
+- [Batasan dan Asumsi](#batasan-dan-asumsi)
+- [Status dan Roadmap](#status-dan-roadmap)
+- [Alur Git](#alur-git)
 - [Penulis](#penulis)
 
 ---
 
 ## Konsep Singkat
 
-1. Pengguna **mencari atau memilih** nama tempat atau ruangan tujuan.
-2. Pengguna **menyalakan kamera**; garis pemandu muncul di lantai atau jalan menuju tujuan.
-3. Saat **tiba**, penanda segitiga terbalik melayang di lokasi tujuan.
+1. Pengguna **memilih tujuan** (nama ruangan) dari daftar atau kolom pencarian.
+2. Kamera AR menampilkan **panah cyan berdenyut** di lantai yang mengikuti rute, dengan penanda ungu di lift atau tangga dan penanda kuning di tujuan.
+3. **Minimap** di pojok kiri bawah menunjukkan posisi dan arah pengguna. Ketuk untuk membuka **denah layar penuh** dengan zoom, geser, dan pilihan lantai.
 
 Pengerjaan dibagi dua tahap:
 
 | Tahap | Lokasi | Tujuan |
 |---|---|---|
-| **Tahap 1: MVP demo** | Kos (satu lantai) | Tambah ruangan, pilih tujuan, garis pemandu, penanda tiba |
-| **Tahap 2: Gedung Pattimura** | Gedung 4 lantai | Kalibrasi dari Mapping Pattimura scale 1 : 200, pilih tujuan, garis pemandu, penanda tiba, Minimap |
-| **Tahap 3: Kampus** | Satu rute outdoor dan satu gedung | Geospatial (outdoor), marker checkpoint (indoor), transisi |
+| **Tahap 1: MVP demo** | Kos (satu lantai) | Tambah ruangan, pilih tujuan, panah pemandu, penanda tiba |
+| **Tahap 2: Kampus** | Gedung Pattimura 1 (indoor, 4 lantai), lalu outdoor | Graf gedung, rute lintas lantai, kalibrasi, denah, Geospatial |
+
+---
+
+## Status Saat Ini
+
+| Bagian | Status |
+|---|---|
+| Demo kos (scene `KosDemo`) | Selesai, sudah diuji di perangkat |
+| Navigasi indoor Pattimura 1 (scene `PattNav`) | Berjalan di editor dan sudah diuji sekali di gedung; versi terbaru (pemilih lantai, minimap, denah penuh) **belum diuji di gedung** |
+| Kalibrasi posisi | Manual: pilih lantai dan titik, lalu berdiri dan menghadap sesuai petunjuk |
+| Navigasi outdoor (ARCore Geospatial) | Belum dikerjakan |
+| Marker acuan (koreksi drift) | Belum dikerjakan |
 
 ---
 
 ## Fitur
 
-**Inti (MVP)**
+**Sudah ada**
 
-- Pencarian dan pemilihan lokasi tujuan
-- Tambah ruangan dengan mengetuk lantai lalu memberi nama (demo kos)
-- Garis pemandu AR dari posisi pengguna ke tujuan
-- Penanda tujuan berbentuk segitiga terbalik yang melayang
-- Deteksi kedatangan
+- Graf gedung **4 lantai** (lobi, dua lorong per sayap, pintu ruangan, lift, tangga) dengan pencarian rute terpendek (Dijkstra) lintas lantai
+- Ruangan dengan beberapa pintu (satu ruangan, satu entri pencarian, rute memilih pintu terdekat)
+- Pilihan tujuan dengan kolom cari, urut per lantai, dan mode **ramah akses** (menghindari tangga)
+- Panah pemandu berdenyut di lantai yang sama dengan pengguna; penanda ungu di lift atau tangga untuk pindah lantai; penanda kuning di tujuan; deteksi tiba yang memperhatikan lantai
+- Kalibrasi manual dengan **pemilih lantai** (Lt 1 sampai Lt 4) dan lima titik acuan
+- **Minimap** realtime (denah berputar mengikuti arah hadap, lantai mengikuti lantai pengguna)
+- **Denah layar penuh**: geser, zoom, pilih lantai, tombol Ikuti saya, Putar, dan Tutup
+- Pemeriksa graf di editor (Gizmos semua lantai dan alat uji rute)
+- Demo kos: tambah ruangan dengan mengetuk lantai, garis dan panah pemandu, penanda tiba
 
-**Pendukung dan lanjutan** (sebagian sudah direncanakan, sebagian belum dikerjakan)
+**Belum ada**
 
-- Titik belok dan rute berbasis graf (Dijkstra)
-- Re-routing saat pengguna menyimpang
-- Peta mini, indikator jarak dan waktu, panah arah tepi layar
-- Penyimpanan data antar sesi
-- Navigasi outdoor (Geospatial) dan indoor (marker checkpoint), serta transisi di antaranya
-- Multi-lantai, kategori, favorit, mode offline, aksesibilitas
+- Rute dan tujuan digambar di denah; mengetuk denah untuk menetapkan posisi
+- Marker acuan untuk koreksi drift; penyimpanan data antar sesi
+- Re-routing, estimasi waktu, panah tepi layar, instruksi belokan, peringatan cahaya gelap
+- Navigasi outdoor (Geospatial) dan transisi outdoor ke indoor
 
-Daftar lengkap beserta ID dan kriteria selesai ada di [dokumentasi utama](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#2-fitur).
+---
+
+## Cara Kerja
+
+```
+Kalibrasi (lantai + titik) -> BuildingAligner memasang graf ke dunia AR
+Pilih tujuan (PattNavUI)   -> titik awal = node graf terdekat dengan pengguna
+                           -> RouteGuide mencari rute (CampusRouteFinder, Dijkstra)
+                           -> panah AR hanya di segmen rute pada lantai pengguna
+Minimap / denah penuh      -> kamera ortografik melihat denah yang dibuat dari data graf
+```
+
+Konsep kuncinya: semua node gedung disimpan dalam **koordinat gedung (meter)** dan graf dipasang ke dunia AR saat kalibrasi (pengguna berdiri di node yang dikenal sambil menghadap arah yang diketahui). ARCore lalu melacak gerakan relatif. Karena tanpa acuan tetap, posisi bisa bergeser (drift), terutama setelah naik atau turun tangga.
+
+---
+
+## Scene
+
+| Scene | Fungsi |
+|---|---|
+| `KosDemo` | Demo tahap 1: tambah ruangan dan navigasi di kos |
+| `PattNav` | Navigasi gedung Pattimura 1 (kalibrasi, tujuan, panah, minimap, denah penuh). **Scene utama untuk dibangun jadi APK** |
+| `PattGraphCheck` | Alat pemeriksa di editor: gambar graf (Gizmos) dan uji rute. Bukan untuk dibangun |
+
+---
+
+## Data Graf Gedung
+
+File: `Assets/Data/campus_graph_pattimura1.json` (**198 node, 217 jalur, 56 lokasi**).
+
+| Lantai | Sebutan | Tinggi (Y) |
+|---|---|---|
+| 1 | Ground floor (PATT 0) | 0 m |
+| 2 | PATT 1 | 3 m |
+| 3 | PATT 2 | 6 m |
+| 4 | PATT 3 | 9 m |
+
+- Koordinat dalam meter: **X** ke arah sayap timur, **Z** ke arah sisi lift, **Y** adalah tinggi. Titik asal ada di pilar lobi dekat tangga utama.
+- Tinggi antar lantai 3 m adalah **asumsi** yang perlu dibuktikan di lapangan.
+- Tipe node: `ROOM`, `CORRIDOR`, `LOBBY`, `STAIRS`, `LIFT`, `ENTRANCE`. Node dengan catatan `note` adalah **perkiraan** (lift, tangga) dan perlu diukur.
+- Struktur data ada di `Assets/Scripts/CampusData.cs`.
 
 ---
 
@@ -65,39 +124,16 @@ Daftar lengkap beserta ID dan kriteria selesai ada di [dokumentasi utama](Docs/D
 
 | Kategori | Teknologi |
 |---|---|
-| Engine | Unity **6000.6.12f1** (versi proyek saat ini) |
+| Engine | Unity **6000.6.12f1** |
 | Bahasa | C# |
-| Kerangka AR | AR Foundation 6.x + ARCore XR Plugin |
-| Geospatial (outdoor) | ARCore Extensions for AR Foundation (tahap 2) |
+| Kerangka AR | AR Foundation + ARCore XR Plugin (versi mengikuti `Packages/manifest.json`) |
 | Render | Universal Render Pipeline (URP) |
 | Input | Input System |
-| UI | uGUI |
+| UI | uGUI, dibangun lewat kode |
 | Data | JSON (`JsonUtility`) |
 | Platform | Android (perangkat yang mendukung **ARCore**) |
 
-Rincian teknologi dan langkah instalasinya ada di [dokumentasi utama, bagian 4](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#4-teknologi-dan-instalasi).
-
----
-
-## Dokumentasi
-
-Seluruh dokumen berada di folder [`Docs/`](Docs/).
-
-| Dokumen | Isi |
-|---|---|
-| [Dokumentasi Proyek (Unity)](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md) | Dokumen acuan utama: fitur, teknologi dan instalasi, arsitektur, struktur proyek, model data, algoritma, UI dan objek AR, alur pengerjaan, pengujian, risiko, timeline, referensi |
-| [Panduan MVP Demo Kos](Docs/Panduan_MVP_Smart_AR_Navigation_Kos.md) | Panduan step by step membangun MVP: scene, material, skrip C#, build APK, skenario uji, pemecahan masalah |
-
-**Pintasan ke bagian penting dokumentasi utama**
-
-- [Ringkasan proyek dan perubahan dari versi Kotlin](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#1-ringkasan-proyek)
-- [Arsitektur sistem](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#5-arsitektur-sistem)
-- [Struktur proyek](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#6-struktur-proyek)
-- [Model data](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#7-model-data)
-- [Algoritma inti](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#8-algoritma-inti)
-- [Step by step pengerjaan](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#10-step-by-step-pengerjaan)
-- [Rencana pengujian](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#11-rencana-pengujian)
-- [Risiko dan mitigasi](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#12-risiko-dan-mitigasi)
+Rencana: ARCore Extensions (Geospatial) untuk outdoor dan `ARTrackedImageManager` untuk marker acuan.
 
 ---
 
@@ -107,117 +143,146 @@ Seluruh dokumen berada di folder [`Docs/`](Docs/).
 
 | Kebutuhan | Keterangan |
 |---|---|
-| Unity Hub dan Unity Editor | Versi **6000.6.12f1** (versi proyek saat ini) dengan modul **Android Build Support** (termasuk OpenJDK serta Android SDK & NDK Tools) |
-| Git | Untuk mengambil repositori ini |
-| Perangkat uji | Ponsel Android dengan dukungan **ARCore** dan **Google Play Services for AR** terbaru; cek di [daftar perangkat resmi](https://developers.google.com/ar/devices) |
-| Kabel USB | Dengan **Debugging USB** aktif di perangkat uji |
-| Internet | Untuk impor paket pertama dan build pertama (Gradle) |
+| Unity Hub dan Editor | Versi **6000.6.12f1** dengan modul **Android Build Support** (OpenJDK, Android SDK dan NDK Tools) |
+| Git | Untuk mengambil repositori |
+| Perangkat uji | Ponsel Android dengan **ARCore** dan **Google Play Services for AR** terbaru ([daftar perangkat](https://developers.google.com/ar/devices)) |
+| Kabel USB | Dengan Debugging USB aktif di perangkat uji |
 
-> Emulator tidak ideal untuk pengujian AR. Gunakan perangkat fisik yang mendukung ARCore.
+> Emulator tidak ideal untuk AR. Gunakan perangkat fisik yang mendukung ARCore.
 
 ### Membuka proyek
 
-1. Ambil repositori:
+```
+git clone https://github.com/anubluskrin/smart-ar-navigation.git
+git switch PattGraph
+```
 
-   ```
-   git clone https://github.com/anubluskrin/smart-ar-navigation.git
-   ```
-
-2. Buka **Unity Hub**, tab **Projects**, klik **Add**, lalu pilih folder hasil clone.
-3. Buka dengan Unity Editor **6000.6.12f1**. Tunggu impor selesai (pembukaan pertama cukup lama).
-4. Buka `Assets/Scenes/KosDemo.unity`; scene demo dan material sudah disiapkan. Untuk membuat ulang scene dari template, pilih **Smart AR → Setup Kos MVP Scene**. Perintah ini menonaktifkan UI dan spawner template serta menetapkan `KosDemo` sebagai satu-satunya scene build.
-5. Pastikan XR Origin memiliki **AR Plane Manager**, **AR Raycast Manager**, dan **AR Camera Manager**.
-
-### Build dan pasang di perangkat
-
-1. Untuk menghasilkan APK, pilih **Smart AR → Build Android MVP APK**. APK disimpan di `Build/SmartARNavigation-KosMVP.apk`. Alternatifnya, buka **File, Build Profiles**, pilih **Android**, pastikan `KosDemo` tercentang, lalu tekan **Build**.
-2. Untuk memasang APK, sambungkan perangkat via USB dan jalankan:
-
-   ```
-   adb install -r Builds\KosDemo.apk
-   ```
-
-3. Izinkan akses kamera saat aplikasi pertama kali dibuka.
-
-Langkah rinci beserta pemecahan masalah ada di [Panduan MVP Demo Kos](Docs/Panduan_MVP_Smart_AR_Navigation_Kos.md).
-
-### Cara memakai (demo kos & Gedung Pattimura)
-
-1. Arahkan kamera ke lantai dan gerakkan ponsel perlahan sampai lantai terdeteksi.
-2. **Mode manual (demo kos):** tekan **+ Tambah**, ketuk lantai di depan pintu ruangan, lalu beri nama.
-3. **Mode Gedung Pattimura (GF, Lt. 1–3):** berdiri di lobi tengah menghadap koridor, tekan **Pattimura** untuk memuat 108 node graf (`pattimura_graph.json`), lalu tekan **Kalibrasi** kapan saja di lobi lantai terkait untuk menyelaraskan posisi.
-4. Tekan **Navigasi**, pilih ruangan tujuan, lalu ikuti panah chevron di lantai (melewati lorong dan tangga bila beda lantai).
-5. Saat tiba di lantai dan titik tujuan, panah berhenti dan penanda tujuan muncul bersama tulisan **TIBA!**.
+Buka **Unity Hub**, tab **Projects**, **Add** folder hasil clone, lalu buka dengan editor **6000.6.12f1** (jangan Upgrade atau Downgrade). Tunggu impor selesai, lalu buka scene `Assets/Scenes/PattNav`.
 
 ---
 
-## Struktur Repositori
+## Membangun APK
 
-```
-smart-ar-navigation/
- ├─ Assets/               # skrip, scene, material, aset template
- │   ├─ Scenes/           # KosDemo (tahap 1), Campus (tahap 2)
- │   ├─ Scripts/          # logika aplikasi (C#), termasuk RouteService (Dijkstra)
- │   ├─ StreamingAssets/  # data graf JSON (pattimura_graph.json)
- │   └─ Materials/        # material garis dan penanda
- ├─ Packages/             # manifest.json (AR Foundation, ARCore, dst.)
- ├─ ProjectSettings/      # pengaturan proyek Unity
- ├─ Docs/                 # dokumentasi proyek (markdown)
- ├─ .gitignore
- └─ README.md
-```
+1. Buka **File, Build Profiles**, pilih **Android**.
+2. Pastikan scene `PattNav` ada di **Scene List** dan tercentang (scene lain boleh dilepas).
+3. Sambungkan perangkat, pilih di **Run Device**, lalu **Build And Run**. Atau **Build** untuk menghasilkan APK dan pasang dengan `adb install -r <file>.apk`.
+4. Izinkan akses kamera saat aplikasi dibuka pertama kali.
 
-Struktur folder skrip yang direncanakan dijelaskan di [dokumentasi utama, bagian 6](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#6-struktur-proyek). Folder `Library`, `Temp`, `Logs`, `UserSettings`, dan `Builds` tidak ikut Git.
+Folder `Build/` tidak ikut Git.
 
 ---
 
-## Status dan Roadmap
+## Cara Memakai (scene PattNav)
 
-- [x] Lingkungan pengembangan (Unity, Android, Git)
-- [x] Proyek dari template AR Mobile dan repositori GitHub
-- [x] **Kode MVP demo kos:** tambah ruangan, panah pemandu chevron, deteksi lantai/elevasi, penanda tiba, UI SafeArea
-- [x] Scene `KosDemo` dan konfigurasi scene build
-- [x] APK Android berhasil dibangun (`Build/SmartARNavigation-KosMVP.apk`)
-- [x] Uji perangkat fisik ARCore (demo kos lintas lantai)
-- [x] **Graf dan titik belok (Dijkstra):** `BuildingGraphData`, `RouteService`, dan pemetaan awal Gedung Pattimura 4 tingkat — GF, Lt. 1–3 (`pattimura_graph.json`)
-- [ ] Penyimpanan data permanen dan gambar acuan (`ARTrackedImageManager` anti-drift di tangga)
-- [ ] Survei kampus lanjutan dan pengumpulan data outdoor
-- [ ] Navigasi outdoor (Geospatial)
-- [ ] Navigasi indoor dengan marker checkpoint
-- [ ] Transisi outdoor ke indoor
-- [ ] Peta mini, peringatan, dan polish
-- [ ] Pengujian menyeluruh dan uji kegunaan (SUS)
-- [ ] Dokumentasi akhir, video demo, dan APK rilis
+1. **Kalibrasi.** Tekan **Kalibrasi**, pilih tombol **lantai tempatmu berdiri** (Lt 1 sampai Lt 4), lalu pilih titik acuan. Berdirilah di titik itu dan hadap sesuai petunjuk. Titik "tengah lobi" paling mudah dikenali (di tengah empat pilar, hadap dinding lift).
+2. **Pilih tujuan.** Tekan **Tujuan**, cari ruangan (misalnya `Lab`), lalu pilih. Aktifkan **Ramah akses** kalau perlu menghindari tangga.
+3. **Ikuti panah.** Panah cyan menuju tujuan; ikuti penanda ungu ke lift atau tangga bila berbeda lantai.
+4. **Minimap.** Pojok kiri bawah menunjukkan posisi dan arah. Ketuk untuk membuka denah layar penuh. Di sana: geser, cubit (atau tombol + dan -), pilih lantai, **Ikuti saya**, **Putar**, **Tutup**.
+5. **Berhenti.** Tekan **Berhenti** untuk mengakhiri rute.
 
-Fase, tujuan, dan kriteria selesai tiap tahap ada di [Step by step pengerjaan](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#10-step-by-step-pengerjaan).
+> Penting: pilih lantai yang sama dengan lantai tempatmu berdiri saat kalibrasi. Salah memilih lantai membuat seluruh graf bergeser satu lantai.
+
+---
+
+## Struktur Proyek
+
+```
+Assets/
+ ├─ Data/campus_graph_pattimura1.json   # graf gedung 4 lantai
+ ├─ Scenes/                             # KosDemo, PattNav, PattGraphCheck
+ ├─ Scripts/
+ │   ├─ CampusData.cs                   # kelas data JSON (node, jalur, lokasi, checkpoint)
+ │   ├─ CampusGraph.cs                  # daftar tetangga dan pencarian lokasi
+ │   ├─ CampusRouteFinder.cs            # rute terpendek (Dijkstra)
+ │   ├─ BuildingAligner.cs              # kalibrasi: memasang graf ke dunia AR
+ │   ├─ RouteGuide.cs                   # panah AR, penanda tujuan dan lift, deteksi tiba
+ │   ├─ PattNavUI.cs                    # UI: kalibrasi, pilih tujuan, status
+ │   ├─ MapGeometryBuilder.cs           # membangun denah skematik per lantai dari graf
+ │   ├─ MinimapController.cs            # minimap pojok kiri bawah
+ │   ├─ FullMapController.cs            # denah layar penuh (geser, zoom, lantai)
+ │   ├─ CampusGraphGizmos.cs            # gambar graf di Scene view (editor)
+ │   ├─ CampusRouteTester.cs            # uji rute di editor
+ │   ├─ CampusGraphLoader.cs            # memuat JSON dan mencatat ringkasannya
+ │   ├─ Room.cs, RoomManager.cs,        # demo kos
+ │   │  PlacementController.cs,
+ │   │  GuidanceController.cs,
+ │   │  DemoUI.cs, Billboard.cs
+ │   └─ BuildingGraphData.cs,           # skrip lain (perlu dijelaskan oleh pembuatnya)
+ │      RouteService.cs
+ ├─ Editor/                             # menu Smart AR (setup dan build demo kos)
+ └─ ...                                 # aset template AR Mobile
+Docs/                                   # dokumentasi proyek
+```
+
+---
+
+## Dokumentasi
+
+| Dokumen | Isi |
+|---|---|
+| [Dokumentasi Proyek (Unity)](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md) | Rancangan fitur, arsitektur, data, algoritma, dan fase pengerjaan |
+| [Panduan MVP Demo Kos](Docs/Panduan_MVP_Smart_AR_Navigation_Kos.md) | Panduan langkah demi langkah MVP demo kos |
+| [Rancangan awal (versi Kotlin)](Docs/Dokumentasi_Smart_AR_Navigation_Kampus%20%28Rancangan%20Awal%20yang%20lama%20versi%20Kotlin%29.md) | Arsip rancangan awal sebelum pindah ke Unity |
+
+> Dokumentasi di `Docs/` belum sepenuhnya mengikuti kondisi terbaru proyek (misalnya versi Unity, graf 4 lantai, dan denah). README ini adalah rujukan yang paling baru.
 
 ---
 
 ## Pengujian
 
-Pengujian mencakup fungsional, akurasi rute dan kedatangan, kondisi lingkungan, transisi, performa, kompatibilitas perangkat, dan kegunaan (System Usability Scale). Skenario dan kriteria keberhasilan lengkap ada di [Rencana pengujian](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#11-rencana-pengujian); skenario cepat untuk MVP kos ada di [Panduan MVP, bagian 8](Docs/Panduan_MVP_Smart_AR_Navigation_Kos.md#8-uji-dan-skenario-demo).
+**Di editor:** pada scene `PattGraphCheck`, isi **Start** dan **Destination** di komponen `Campus Route Tester` lalu cocokkan jarak dengan nilai acuan.
+
+| Start | Tujuan | Jarak | Keterangan |
+|---|---|---|---|
+| `L1_T1_END` | PATT 1-1D | 84,7 m | Pindah lantai 1 ke 2 lewat lift |
+| Kantor Jurusan | Lab Batu Bara | 69,1 m | Satu lantai |
+| Lab Jaringan | Lab Batu Bara | 74,7 m | Pindah lantai 2 ke 1 lewat lift |
+| Lab Jaringan | Teaching Factory Teknik Kimia | 38,9 m | Pindah lantai 2 ke 1 lewat lift |
+| `L1_T1_END` | Lab PPSI | 71,3 m | Pindah lantai 1 sampai 4 lewat lift |
+
+**Di perangkat:** uji AR sungguhan hanya bisa di HP yang mendukung ARCore. Skenario terstruktur dan uji kegunaan (SUS) belum dilakukan.
 
 ---
 
-## Kontribusi dan Alur Git
+## Batasan dan Asumsi
 
-- Cabang utama: `main`.
-- Simpan perubahan dengan pesan commit yang jelas, misalnya: `MVP demo kos: tambah ruangan dan garis pemandu`.
-- Beri tag pada titik rilis penting, misalnya `mvp-kos-v1`.
-- Jangan commit APK, folder `Library`, `Temp`, atau berkas `.csproj`/`.sln`.
-- Gunakan versi Unity yang sama (**6000.6.12f1**) agar proyek tidak berubah otomatis akibat perbedaan versi.
-
----
-
-## Batasan
-
-- Pada MVP, data ruangan hanya bertahan selama aplikasi terbuka dan garis pemandu berupa garis lurus (peningkatan ada di roadmap).
-- Navigasi outdoor bergantung pada cakupan Geospatial di lokasi; indoor membutuhkan marker checkpoint yang ditempel fisik.
+- **Kalibrasi manual.** Ketelitian bergantung pada ketepatan berdiri di titik acuan dan arah hadap. Salah memilih lantai menggeser graf satu lantai.
+- **Drift pelacakan** ARCore, terutama setelah naik atau turun tangga. Belum ada marker acuan untuk mengoreksinya.
+- **Posisi lift dan tangga** masih perkiraan dari denah (bertanda lingkaran kuning di Gizmos), dan **tinggi antar lantai 3 m** adalah asumsi.
+- **Denah skematik:** lobi, lorong, pintu, dan label, bukan dinding persis (batas ruangan belum diukur).
+- Data ruangan di graf bersifat tetap (JSON); penyimpanan data pengguna antar sesi belum ada.
+- Panah hanya ditampilkan di lantai yang sama dengan pengguna.
 - Lantai polos, cahaya redup, dan gerakan kamera cepat menurunkan kualitas pelacakan AR.
-- APK memakai debug keystore, jadi hanya untuk uji internal, bukan distribusi Play Store.
-- Aplikasi bukan pengganti kewaspadaan: perhatikan lingkungan sekitar saat berjalan.
+- APK memakai debug keystore, hanya untuk uji internal.
+- Perhatikan lingkungan sekitar saat berjalan; aplikasi bukan pengganti kewaspadaan.
 
-Daftar risiko dan mitigasi lengkap ada di [dokumentasi utama](Docs/Dokumentasi_Smart_AR_Navigation_Kampus_Unity%20%28yang%20sekarang%29.md#12-risiko-dan-mitigasi).
+---
+
+## Status dan Roadmap
+
+- [x] Lingkungan pengembangan dan repositori
+- [x] MVP demo kos (tambah ruangan, panah pemandu, penanda tiba)
+- [x] Graf gedung Pattimura 1, 4 lantai, dengan lift dan tangga
+- [x] Pencarian rute lintas lantai dan panah AR berdenyut
+- [x] UI pilih tujuan dan kalibrasi dengan pemilih lantai
+- [x] Minimap dan denah layar penuh
+- [ ] Uji versi terbaru di gedung dan ukur ulang lift, tangga, tinggi lantai
+- [ ] Rute dan tujuan digambar di denah; ketuk denah untuk menetapkan posisi
+- [ ] Re-routing, estimasi waktu, peringatan kondisi
+- [ ] Marker acuan (koreksi drift) dan penyimpanan data
+- [ ] Navigasi outdoor (Geospatial) dan transisi outdoor ke indoor
+- [ ] Pengujian terstruktur (skenario dan SUS)
+- [ ] Perbarui dokumentasi, video demo, dan APK rilis
+
+---
+
+## Alur Git
+
+- `main`: cabang utama (termasuk eksperimen awal).
+- `PattGraph`: cabang pengembangan navigasi Pattimura 1 (graf, rute, denah).
+- Jangan commit `Library/`, `Temp/`, `Logs/`, `Build/`, atau berkas `.csproj` dan `.sln`.
+- Gunakan Unity **6000.6.12f1** agar proyek tidak berubah otomatis.
+- Penggabungan ke `main` sebaiknya lewat *pull request* di GitHub.
 
 ---
 
@@ -231,9 +296,3 @@ Proyek tugas mata kuliah AR.
 | Mata kuliah | [isi nama mata kuliah] |
 | Dosen pengampu | [isi nama dosen] |
 | Repositori | [github.com/anubluskrin/smart-ar-navigation](https://github.com/anubluskrin/smart-ar-navigation) |
-
----
-
-## Lisensi
-
-[Tentukan lisensi, mis. MIT, atau hapus bagian ini bila proyek hanya untuk keperluan tugas.]
