@@ -6,7 +6,7 @@ Aplikasi Android berbasis **Augmented Reality (AR)** yang memandu pengguna menuj
 
 ---
 
-## Daftar Isi
+## Daftar Isi :
 
 - [Konsep Singkat](#konsep-singkat)
 - [Status Saat Ini](#status-saat-ini)
